@@ -4,7 +4,7 @@
   var REPO = "frosty-sys/CHROMEonSTEROIDS";
   var API_LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var FEED_URL = "./update.json";
-  var DEFAULT_TAG = "v0.18";
+  var DEFAULT_TAG = "v0.19";
   var THEME_KEY = "hfnas_site_theme";
   var currentReleaseTag = DEFAULT_TAG;
   var currentReleaseAssets = [];
