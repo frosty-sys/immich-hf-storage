@@ -5,7 +5,7 @@
   var API_LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var FEED_URL = "./update.json";
   var DEFAULT_TAG = "v0.18";
-  var THEME_KEY = "cos_site_theme";
+  var THEME_KEY = "hfnas_site_theme";
   var currentReleaseTag = DEFAULT_TAG;
   var currentReleaseAssets = [];
 
@@ -43,7 +43,7 @@
     normalTabs: [
       { id: 1, title: "New tab", url: "chrome://newtab", color: "#60a5fa" },
       { id: 2, title: "Chromium — Wikipedia", url: "en.wikipedia.org", color: "#34d399" },
-      { id: 3, title: "Chrome on Steroids", url: "github.com", color: "#a5b4fc" }
+      { id: 3, title: "HF-NAS for Immich", url: "github.com", color: "#a5b4fc" }
     ],
     incogTabs: [
       { id: 101, title: "Private tab", url: "chrome://incognito", color: "#94a3b8" }
@@ -241,7 +241,7 @@
       var p = prompt.toLowerCase();
       var ctxNote = state.ctxAttached ? " (using attached tab: wikipedia.org/wiki/Chromium)" : " (no tab attached)";
       if (p.indexOf("summar") >= 0) {
-        return "Summary" + ctxNote + ": Chromium is an open-source browser engine focusing on speed, sandboxing, and multi-process security. Chrome on Steroids pairs Chromium-style UX with pure Kotlin + XML Views.";
+        return "Summary" + ctxNote + ": Chromium is an open-source browser engine focusing on speed, sandboxing, and multi-process security. HF-NAS for Immich pairs Chromium-style UX with pure Kotlin + XML Views.";
       }
       if (p.indexOf("rout") >= 0) {
         if (routeLbl) routeLbl.textContent = "Answered via Kilo Gateway (failover ready)";
@@ -620,7 +620,7 @@
 
   function buildDirectApkUrl(tag) {
     var t = normalizeTag(tag);
-    return "https://github.com/" + REPO + "/releases/download/" + t + "/ChromeOnSteroids-" + t + "-github.apk";
+    return "https://github.com/" + REPO + "/releases/download/" + t + "/hf-nas-immich-" + t + "-github.apk";
   }
 
   function pickPreferredApk(assets) {
@@ -658,7 +658,7 @@
     }
     if (isAndroid && abi) {
       return {
-        url: "https://github.com/" + REPO + "/releases/download/" + t + "/ChromeOnSteroids-" + t + "-github-" + abi + ".apk",
+        url: "https://github.com/" + REPO + "/releases/download/" + t + "/hf-nas-immich-" + t + "-github-" + abi + ".apk",
         label: "Download APK (" + abi + ")"
       };
     }
@@ -678,22 +678,22 @@
     var detectedAbi = detectDeviceAbi();
     return [
       { group: "Android (GeckoView + WebView)", items: [
-        { label: "ARM64-v8a", sub: "Most modern phones (~65 MB)", badge: detectedAbi === "arm64-v8a" ? "Recommended" : "APK", url: findUrl(/-github-arm64-v8a\.apk$/i, "ChromeOnSteroids-" + t + "-github-arm64-v8a.apk") },
-        { label: "ARMv7 (armeabi-v7a)", sub: "Older 32-bit Android devices", badge: detectedAbi === "armeabi-v7a" ? "Recommended" : "APK", url: findUrl(/-github-armeabi-v7a\.apk$/i, "ChromeOnSteroids-" + t + "-github-armeabi-v7a.apk") },
-        { label: "x86_64", sub: "Emulators & Chromebooks", badge: detectedAbi === "x86_64" ? "Recommended" : "APK", url: findUrl(/-github-x86_64\.apk$/i, "ChromeOnSteroids-" + t + "-github-x86_64.apk") },
-        { label: "Universal", sub: "All ABIs combined (largest)", badge: "APK", url: findUrl(/-github\.apk$/i, "ChromeOnSteroids-" + t + "-github.apk") }
+        { label: "ARM64-v8a", sub: "Most modern phones (~65 MB)", badge: detectedAbi === "arm64-v8a" ? "Recommended" : "APK", url: findUrl(/-github-arm64-v8a\.apk$/i, "hf-nas-immich-" + t + "-github-arm64-v8a.apk") },
+        { label: "ARMv7 (armeabi-v7a)", sub: "Older 32-bit Android devices", badge: detectedAbi === "armeabi-v7a" ? "Recommended" : "APK", url: findUrl(/-github-armeabi-v7a\.apk$/i, "hf-nas-immich-" + t + "-github-armeabi-v7a.apk") },
+        { label: "x86_64", sub: "Emulators & Chromebooks", badge: detectedAbi === "x86_64" ? "Recommended" : "APK", url: findUrl(/-github-x86_64\.apk$/i, "hf-nas-immich-" + t + "-github-x86_64.apk") },
+        { label: "Universal", sub: "All ABIs combined (largest)", badge: "APK", url: findUrl(/-github\.apk$/i, "hf-nas-immich-" + t + "-github.apk") }
       ]},
       { group: "Android (WebView-only)", items: [
-        { label: "WebView-only", sub: "Lightweight, no GeckoView", badge: "APK", url: findUrl(/-github-webview\.apk$/i, "ChromeOnSteroids-" + t + "-github-webview.apk") }
+        { label: "WebView-only", sub: "Lightweight, no GeckoView", badge: "APK", url: findUrl(/-github-webview\.apk$/i, "hf-nas-immich-" + t + "-github-webview.apk") }
       ]},
       { group: "Windows Desktop (KMP)", items: [
-        { label: "JCEF + WebView2 Setup", sub: "Switchable Chromium engine installer", badge: "EXE", url: findUrl(/windows.*jcef-webview2.*\.exe$/i, "ChromeOnSteroids-" + t + "-windows-jcef-webview2-setup.exe") },
-        { label: "JCEF + WebView2 Portable", sub: "Zipped bundle with runtime", badge: "ZIP", url: findUrl(/windows.*jcef-webview2.*\.zip$/i, "ChromeOnSteroids-" + t + "-windows-jcef-webview2-portable.zip") },
-        { label: "WebView2-only Setup", sub: "Uses system Evergreen WebView2", badge: "EXE", url: findUrl(/windows.*webview2(?!.*jcef).*\.exe$/i, "ChromeOnSteroids-" + t + "-windows-webview2-setup.exe") },
-        { label: "WebView2-only Portable", sub: "Lightweight portable zip", badge: "ZIP", url: findUrl(/windows.*webview2(?!.*jcef).*\.zip$/i, "ChromeOnSteroids-" + t + "-windows-webview2-portable.zip") }
+        { label: "JCEF + WebView2 Setup", sub: "Switchable Chromium engine installer", badge: "EXE", url: findUrl(/windows.*jcef-webview2.*\.exe$/i, "hf-nas-immich-" + t + "-windows-jcef-webview2-setup.exe") },
+        { label: "JCEF + WebView2 Portable", sub: "Zipped bundle with runtime", badge: "ZIP", url: findUrl(/windows.*jcef-webview2.*\.zip$/i, "hf-nas-immich-" + t + "-windows-jcef-webview2-portable.zip") },
+        { label: "WebView2-only Setup", sub: "Uses system Evergreen WebView2", badge: "EXE", url: findUrl(/windows.*webview2(?!.*jcef).*\.exe$/i, "hf-nas-immich-" + t + "-windows-webview2-setup.exe") },
+        { label: "WebView2-only Portable", sub: "Lightweight portable zip", badge: "ZIP", url: findUrl(/windows.*webview2(?!.*jcef).*\.zip$/i, "hf-nas-immich-" + t + "-windows-webview2-portable.zip") }
       ]},
       { group: "Source & Checksums", items: [
-        { label: "Source Code Archive", sub: "Complete repository snapshot", badge: "ZIP", url: findUrl(/\.source-code\.zip$/i, "ChromeOnSteroids-" + t + ".source-code.zip") },
+        { label: "Source Code Archive", sub: "Complete repository snapshot", badge: "ZIP", url: findUrl(/\.source-code\.zip$/i, "hf-nas-immich-" + t + ".source-code.zip") },
         { label: "SHA256SUMS.txt", sub: "Verify download integrity", badge: "TXT", url: findUrl(/^SHA256SUMS\.txt$/i, "SHA256SUMS.txt") }
       ]}
     ];
@@ -747,7 +747,7 @@
     var tag = normalizeTag(data.tag || data.versionName || DEFAULT_TAG);
     currentReleaseTag = tag;
     if (Array.isArray(data.assets)) currentReleaseAssets = data.assets;
-    var title = data.title || ("Chrome on Steroids " + tag);
+    var title = data.title || ("HF-NAS for Immich " + tag);
     var autoPicked = detectBestAndroidApkUrl(tag, currentReleaseAssets);
     var candidateDl = data.apkUrl || data.downloadUrl || "";
     var isValidApk = /\.apk(?:\?|$)/i.test(candidateDl);
@@ -765,10 +765,10 @@
     var floatText = byId("floating-version-text");
     var footerLabel = byId("footer-version-label");
 
-    if (heroPill) heroPill.textContent = "Chrome on Steroids " + tag + " • Open Source";
+    if (heroPill) heroPill.textContent = "HF-NAS for Immich " + tag + " • Open Source";
     if (relTag) relTag.textContent = tag;
     if (relTitle) relTitle.textContent = title;
-    if (floatText) floatText.textContent = "Chrome on Steroids " + tag;
+    if (floatText) floatText.textContent = "HF-NAS for Immich " + tag;
     if (footerLabel) footerLabel.textContent = tag;
 
     if (relMeta) {
@@ -800,11 +800,11 @@
         var feedApkName = String(feed.apk_name || "");
         var feedApk = String(feed.apk_url || feed.downloadUrl || feed.apkUrl || "");
         if ((feedApkName && !/chromeonsteroids/i.test(feedApkName)) || (feedApk && !/chromeonsteroids/i.test(feedApk))) {
-          throw new Error("ignoring non-Chrome on Steroids feed entry");
+          throw new Error("ignoring non-HF-NAS for Immich feed entry");
         }
         applyReleaseData({
           tag: feedTag,
-          title: feed.name || feed.title || ("Chrome on Steroids " + feedTag),
+          title: feed.name || feed.title || ("HF-NAS for Immich " + feedTag),
           notes: feed.body || feed.description || feed.releaseNotes || "",
           apkUrl: feedApk || buildDirectApkUrl(feedTag),
           releaseUrl: feed.html_url || feed.releaseUrl || ("https://github.com/" + REPO + "/releases/tag/" + feedTag),
@@ -820,11 +820,11 @@
           })
           .then(function (rel) {
             var matchedApk = pickPreferredApk(rel.assets);
-            if (!matchedApk) throw new Error("latest release has no Chrome on Steroids APK");
+            if (!matchedApk) throw new Error("latest release has no HF-NAS for Immich APK");
             var relTag = normalizeTag(rel.tag_name || DEFAULT_TAG);
             applyReleaseData({
               tag: relTag,
-              title: rel.name || ("Chrome on Steroids " + relTag),
+              title: rel.name || ("HF-NAS for Immich " + relTag),
               notes: rel.body || "",
               apkUrl: matchedApk,
               assets: rel.assets || [],
@@ -835,7 +835,7 @@
           })
           .catch(function () {
             var relMeta = byId("release-meta");
-            if (relMeta) relMeta.textContent = "Showing bundled " + DEFAULT_TAG + " notes • Waiting for Chrome on Steroids GitHub release";
+            if (relMeta) relMeta.textContent = "Showing bundled " + DEFAULT_TAG + " notes • Waiting for HF-NAS for Immich GitHub release";
           });
       });
   }
@@ -854,3 +854,7 @@
     loadLatestRelease();
   });
 })();
+
+// HF-NAS for Immich v0.19 telemetry & shard helper
+window.HFNAS_VERSION = '0.19';
+window.HFNAS_PACKAGE = 'com.hfnas.immich';

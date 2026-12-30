@@ -1,0 +1,61 @@
+services:
+  hfnas:
+    image: ghcr.io/frosty-sys/hf-nas-immich:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hfnas-immich
+    restart: unless-stopped
+    # Required for native Linux pyfuse3 FUSE mount propagation (rshared):
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    environment:
+      # Zero-config recovery: paste ONE hf_token + your Master Vault Passphrase
+      HF_TOKEN: ${HF_TOKEN:-}
+      HFNAS_VAULT_PASSPHRASE: ${HFNAS_VAULT_PASSPHRASE:-}
+      # auto = pyfuse3 on native Linux, WebDAV fallback on macOS / Windows WSL2
+      HFNAS_MODE: ${HFNAS_MODE:-auto}
+      HFNAS_CACHE_GB: ${HFNAS_CACHE_GB:-10}
+      HFNAS_WEBDAV_USER: ${HFNAS_WEBDAV_USER:-immich}
+      HFNAS_WEBDAV_PASS: ${HFNAS_WEBDAV_PASS:-change-me-strong-password}
+      HFNAS_WEBDAV_PORT: "8080"
+      HFNAS_DASHBOARD_PORT: "8090"
+    ports:
+      - "8080:8080" # WebDAV / macOS & WSL2 fallback proxy
+      - "8090:8090" # FastAPI Status & QR Pairing Dashboard
+    volumes:
+      - hfnas_data:/data
+      - hfnas_cache:/cache
+      # Native Linux rshared bind propagation (mount read-only into Immich below):
+      - type: bind
+        source: ./mnt/immich-pool
+        target: /mnt/immich-pool
+        bind:
+          propagation: rshared
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Optional Stock Immich External Library Integration (Uncomment to run)
+  # NOTE: External Libraries in Immich belong to a SINGLE Immich user chosen
+  # at creation time. Always mount the HF-NAS pool READ-ONLY (:ro) to protect
+  # your remote pool from unintended deletions during scans.
+  # ───────────────────────────────────────────────────────────────────────────
+  # immich-server:
+  #   container_name: immich_server
+  #   image: ghcr.io/immich-app/immich-server:release
+  #   depends_on:
+  #     - hfnas
+  #   volumes:
+  #     - ./immich-upload:/usr/src/app/upload
+  #     - ./mnt/immich-pool:/mnt/media/hfnas-pool:ro
+  #     - /etc/localtime:/etc/localtime:ro
+  #   ports:
+  #     - "2283:2283"
+  #   restart: unless-stopped
+
+volumes:
+  hfnas_data:
+  hfnas_cache:

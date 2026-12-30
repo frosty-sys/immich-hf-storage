@@ -1,0 +1,11 @@
+# HF-NAS for Immich — Docker Virtual NAS dependencies
+# Keep memory footprint lightweight (~150 MB RAM idle)
+cryptography>=44.0.0
+httpx>=0.28.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+qrcode[pil]>=8.0
+pyfuse3>=3.4.0; sys_platform == "linux"
+trio>=0.28.0; sys_platform == "linux"
+pytest>=8.3.0
+pytest-asyncio>=0.25.0

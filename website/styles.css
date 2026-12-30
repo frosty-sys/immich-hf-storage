@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Chrome on Steroids Showcase Website — Pure CSS (No Build Step)
+   HF-NAS for Immich Showcase Website — Pure CSS (No Build Step)
    - Zero horizontal overflow on mobile (320px+)
    - Clean mobile top bar (NO Download APK text on mobile)
    - Automatic Light & Dark Mode (prefers-color-scheme + manual override)
-   - Authentic 1:1 HTML/CSS replicas of Chrome on Steroids Android app screens
+   - Authentic 1:1 HTML/CSS replicas of HF-NAS for Immich Android app screens
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -38,7 +38,7 @@
   --radius-pill: 999px;
   --max-w: 1200px;
 
-  /* Exact Chrome on Steroids App Design Tokens (used inside 1:1 replicas) */
+  /* Exact HF-NAS for Immich App Design Tokens (used inside 1:1 replicas) */
   --rna-canvas: #070A12;
   --rna-ultra-bg: #0A0E17;
   --rna-rail: #0B0F1A;
@@ -672,7 +672,7 @@ img { max-width: 100%; height: auto; display: block; }
 .showcase-frame.alt { background: var(--card-sky-alt); }
 .showcase-frame.warm { background: var(--card-sky-warm); }
 
-/* ── Common Real Chrome on Steroids App Window Shell (1:1 Dark Obsidian!) ── */
+/* ── Common Real HF-NAS for Immich App Window Shell (1:1 Dark Obsidian!) ── */
 .rna-app-window {
   position: relative;
   z-index: 2;
@@ -703,7 +703,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 
-/* ── DEMO 1: 1:1 Chrome on Steroids Home / NTP (Hero) ── */
+/* ── DEMO 1: 1:1 HF-NAS for Immich Home / NTP (Hero) ── */
 .rna-tv-shell {
   padding: 12px;
   display: flex;
@@ -1905,7 +1905,7 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-ctas > .btn { width: 100%; }
 }
 
-/* ── Chrome on Steroids 1:1 Interactive Replicas ── */
+/* ── HF-NAS for Immich 1:1 Interactive Replicas ── */
 .cos-ntp-window {
   background: #131314;
   color: #e8eaed;
@@ -2020,3 +2020,9 @@ img { max-width: 100%; height: auto; display: block; }
 .cos-shots-note { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
 .cos-shots-note a { color: var(--btn-primary); font-weight: 600; text-decoration: underline; }
 
+
+/* ═══ HF-NAS for Immich v0.19 Expressive Extensions ═══ */
+.hfnas-shard-meter { height: 12px; border-radius: 999px; background: rgba(59,79,228,0.14); overflow: hidden; }
+.hfnas-shard-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg,#3B4FE4,#5B3FE8,#0F766E); }
+.hfnas-warn-80 { background: linear-gradient(90deg,#d97706,#f59e0b); }
+.hfnas-crit-90 { background: linear-gradient(90deg,#b91c1c,#ef4444); }

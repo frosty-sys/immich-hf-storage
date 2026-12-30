@@ -5,416 +5,65 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Android 6–12 (API 23–32) -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.NFC" />
 
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
-    <uses-feature android:name="android.hardware.nfc" android:required="false" />
-    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <!-- Android 13+ (API 33+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 
-    <queries>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-        <intent>
-            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:mimeType="*/*" />
-        </intent>
-        <package android:name="com.google.ar.lens" />
-        <package android:name="com.google.android.googlequicksearchbox" />
-    </queries>
+    <!-- Android 14+ (API 34+) partial photo access support -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <!-- Android 10+ (API 29+) preserve EXIF GPS coordinates via MediaStore.setRequireOriginal -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
 
     <application
-        android:name=".chrome.ChromeApp"
-        android:allowBackup="true"
+        android:name=".HfNasApp"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ChromeOnSteroids"
+        android:theme="@style/Theme.HfNas"
         android:usesCleartextTraffic="false"
         tools:targetApi="36">
 
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
+        <activity
+            android:name=".ui.OnboardingActivity"
             android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".chrome.ui.MainActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-                <data android:mimeType="text/html" />
-                <data android:mimeType="text/plain" />
-                <data android:mimeType="application/xhtml+xml" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.WEB_SEARCH" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_INCOGNITO" />
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_DINO" />
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_AI" />
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_VOICE_AGENT" />
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_TABS" />
-                <action android:name="com.frostysys.chromeonsteroids.action.DOWNLOAD_URL" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="home" />
-                <data android:scheme="steroids" android:host="newtab" />
-                <data android:scheme="steroids" android:host="incognito" />
-                <data android:scheme="steroids" android:host="dino" />
-                <data android:scheme="steroids" android:host="ai" />
-                <data android:scheme="steroids" android:host="voice" />
-                <data android:scheme="steroids" android:host="tabs" />
-                <data android:scheme="steroids" android:host="open" />
-                <data android:scheme="steroids" android:host="download" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.SettingsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/settings"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="settings" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.BookmarksActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/bookmarks">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_BOOKMARKS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="bookmarks" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.HistoryActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/history">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_HISTORY" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="history" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.DownloadsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/downloads">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_DOWNLOADS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="downloads" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.RecentTabsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/recent_tabs">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_RECENT_TABS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="recent-tabs" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.DeleteDataActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/delete_browsing_data">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_DELETE_DATA" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="delete-data" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.SetupWizardActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.ChromeOnSteroids">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_SETUP" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="setup" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.ViewSourceActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/view_source"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.VIEW_SOURCE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="view-source" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.TriggersActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/triggers"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_TRIGGERS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="triggers" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.ExtensionsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/extensions"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_EXTENSIONS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="extensions" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.DocumentViewerActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:exported="true"
-            android:label="@string/document_viewer"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_DOCUMENT" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="steroids" android:host="document" />
-                <data android:scheme="steroids" android:host="pdf" />
-                <data android:scheme="steroids" android:host="docx" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="application/pdf" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-                <data android:mimeType="application/pdf" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".chrome.ui.WebAppActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
-            android:documentLaunchMode="intoExisting"
-            android:exported="true"
-            android:theme="@style/Theme.ChromeOnSteroids">
-            <intent-filter>
-                <action android:name="com.frostysys.chrome.ACTION_OPEN_WEBAPP" />
-                <action android:name="com.frostysys.chromeonsteroids.action.OPEN_WEBAPP" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <receiver
-            android:name=".chrome.ui.WebAppActionReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.frostysys.chrome.ACTION_WEBAPP_COPY_URL" />
-            </intent-filter>
-        </receiver>
-
-        <!-- Dynamic Launcher Aliases (Switch App Name & Icon) -->
-        <activity-alias
-            android:name=".LauncherSerumFull"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".chrome.ui.MainActivity">
-            <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
+        </activity>
 
-        <activity-alias
-            android:name=".LauncherSerumShort"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name_short"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".chrome.ui.MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".LauncherChromeFull"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_chrome"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_chrome_round"
-            android:targetActivity=".chrome.ui.MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".LauncherChromeShort"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_chrome"
-            android:label="@string/app_name_short"
-            android:roundIcon="@mipmap/ic_launcher_chrome_round"
-            android:targetActivity=".chrome.ui.MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
+        <!-- Persistent user-initiated local WebDAV NAS server -->
+        <service
+            android:name=".webdav.WebDavForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local user-initiated LAN/Tailscale WebDAV NAS server for mounting personal media libraries into Immich" />
+        </service>
 
     </application>
 </manifest>

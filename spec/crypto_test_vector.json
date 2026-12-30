@@ -1,0 +1,21 @@
+{
+  "description": "Cross-platform HFNV v1 & HFNI v1 AES-256-GCM test vector (Python <-> Kotlin API 23-36)",
+  "vault": {
+    "passphrase": "correct-horse-battery-staple-hfnas",
+    "kdf": "PBKDF2-HMAC-SHA256",
+    "iterations": 600000,
+    "salt_hex": "00112233445566778899aabbccddeeff",
+    "nonce_hex": "112233445566778899aabbcc",
+    "derived_key_hex": "975d1ccb975ab382856ca9193c779cbcc98d8269340f46c7f5d9659e89069f15",
+    "aad_hex": "48464e560100112233445566778899aabbccddeeff",
+    "plaintext_utf8": "{\"cse_enabled\":false,\"cse_key_b64\":\"AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=\",\"pool_id\":\"00000000-0000-4000-8000-000000000001\",\"pool_name\":\"Parity Test Pool\",\"revision\":7,\"schema_version\":1,\"settings\":{\"auto_backup_wifi_only\":true,\"cache_max_gb\":10},\"shards\":[{\"backend\":\"hf_bucket\",\"hf_token\":\"hf_test_vector_placeholder_not_real\",\"is_metadata_mirror\":true,\"label\":\"Primary\",\"max_bytes\":95000000000,\"priority\":1,\"read_only\":false,\"region\":\"us\",\"repo_id\":\"demo-user/immich-pool-1\",\"s3_access_key\":\"HFAK_TEST_VECTOR_NOT_REAL\",\"s3_endpoint\":\"https://s3.hf.co\",\"s3_secret_key\":\"secret_vector_not_real\",\"shard_id\":\"shard_01\",\"used_bytes\":1024,\"warn_threshold_pct\":85}],\"updated_at\":1767105600,\"updated_by\":\"python-vector-gen\"}",
+    "vault_enc_b64": "SEZOVgEAESIzRFVmd4iZqrvM3e7/ESIzRFVmd4iZqrvMyiAtBFOAoG81dv5p+EQtQ0ema46gdBGk04KGyxS0lU7NAJkRa0HtwQGSAeuXBc6st4+x2gm0JUPFLQusuNRrnLN0mOVPisxPQ0+6cDATEZ6qCCDVnnAudLy/pZhxaPBNhY5zM7pya+DghvX7wRoFAaiF6FrJ/mQnmRx5Sf5+ydYg8B7O8acVWR45YcqqJ10mh0uvxDGQoxxKAKZsLa0m6aJ7LiVkUintJpzVHCGpBKUGsAiXqDFr1rfjDR8k5Uo16ul7wrsysOJbZMsplSen+nrzJD5KS+FhY8olAOuTTfrxfFo4cBr8K1vIz/E6moOHPFxvi90NKgDyZNdjbGvJH+tKED1+caapz8Pmat3QFElefHko5QGQ86QUHNl0i87v4eZ7nUDJpEvoq3trcs41Fpz+zYV1SzMFgIPw8WlebnTRe3bjOiNLHERPJCCXKgHcV/0f4oLOLozfa8+646SkcZDnL2rnlA3jTV35n0G9z+rrjNU47GHBmDWq6qM2+k+FyW0SRZI1La4O+ps+/Q+U3QInTdpVdCCYHzcgG/ZNJ3c1NK5jcKIfPBrIJ+SxTZafB2/njORbQFEd2Fgs2HJjz0DhW4wWtwcojUDhZ6nVk8sMMgfTsS5YYI4ppqn5bfQUStG7Od/Y6bS4qIXfw/6N1PZhUf01pbuHfRhSvqXqoGqdDs3Rdh70gVLH4j0APYA66cRbis+qt26Bnm0HsvTqM35V5nqkYfEuxUuo3nTTInlo/I919gjySJ/yqNe/0xTdpq7wR2tgaJ+Y611cdWVDktiAOAxDEnknh5bObErqK+I2kTn08AbVdbBsJSZPZWg94v9GipsWmtOTpK15ox9UskCScnrwYXFajpKrf70LWOdrUrylzjOAf4MgWRs1WX4OQJsPLDLggitKdDRv5p2m3BHJN7VVBmisBQBoma1lKsr33LSi+uSC2NQffPec8d1v/CwA0pY0tD1pE7Sc8C2GUsYsb5F4Iw=="
+  },
+  "index_envelope": {
+    "key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+    "nonce_hex": "aabbccddeeff001122334455",
+    "aad_hex": "48464e4901",
+    "plaintext_utf8": "{\"op\":\"upsert\",\"id\":\"9f86d081884c7d65\",\"virtual_path\":\"/2026/12/9f86d081884c7d65_photo.jpg\"}",
+    "hfni_b64": "SEZOSQGqu8zd7v8AESIzRFVL2Oj2GOdbCKk68dHc8wk2SyPUlK2X3puVONib6u11tFVht/3i8leH5Hme3gBOPZc2XYIFjEDERzBJRIVdkQhdea/9IYrPn34elFY9UWxsn/hifD0RWfrTTh3lRfYtiwZoBPCvl928sgi/r5w="
+  }
+}

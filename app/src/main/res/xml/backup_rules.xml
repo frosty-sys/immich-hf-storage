@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <exclude domain="sharedpref" path="steroids_ai_router_prefs.xml" />
-    <exclude domain="sharedpref" path="cos_extensions_store.xml" />
-    <exclude domain="sharedpref" path="chrome_on_steroids_prefs.xml" />
-    <exclude domain="sharedpref" path="chrome_store.xml" />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="file" path="datastore" />
+    <exclude domain="database" path="hfnas_index.db" />
 </full-backup-content>

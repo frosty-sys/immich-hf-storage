@@ -1,25 +1,37 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Keystores & Signing Secrets
+*.jks
+*.keystore
+!debug.keystore
 local.properties
+
+# HF-NAS Secrets & Local State
+pool_config.json
+vault.enc
 .env
 .env.*
 !.env.example
-debug.keystore
-*.jks
-*.keystore
-*.apk
+*.db
+*.db-wal
+*.db-shm
+
+# Docker Runtime Volumes & Cache
+docker-nas/cache/
+docker-nas/data/
+docker-nas/mnt/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Android / Gradle Build Outputs
+.gradle/
+build/
+app/build/
 release-apks/
-website/help/documentation.md
+captures/
+*.apk
+*.aab
+*.iml
+.idea/
+.DS_Store
+Thumbs.db

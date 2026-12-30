@@ -41,7 +41,7 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Chrome on Steroids"
+rootProject.name = "HF-NAS"
 
 include(":app")
 

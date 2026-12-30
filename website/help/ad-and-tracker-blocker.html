@@ -3,173 +3,123 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Ad &amp; Tracker Blocker — Chrome on Steroids Help Center</title>
-  <meta name="description" content="Block intrusive ad domains, trackers, and background pop-ups natively without extensions." />
-  <link rel="icon" type="image/svg+xml" href="../assets/chrome-steroids-logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("cos_site_theme");
-        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="help.css?v=0.18" />
+  <title>3-Step Onboarding Wizard — HF-NAS for Immich Help Center</title>
+  <meta name="description" content="Complete technical and operational guide for 3-Step Onboarding Wizard in HF-NAS for Immich v0.19." />
+  <link rel="icon" type="image/svg+xml" href="../assets/hfnas-logo.svg" />
+  <link rel="stylesheet" href="help.css?v=0.19" />
 </head>
 <body>
   <header class="help-topbar">
     <div class="topbar-left">
-      <button id="help-menu-btn" class="icon-btn menu-btn" type="button" aria-label="Toggle guide navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
-      </button>
-      <div class="brand-group">
-        <a class="brand" href="../index.html">
-          <img src="../assets/chrome-steroids-logo.svg" alt="Chrome on Steroids logo" width="30" height="30" />
-          <span>Chrome on Steroids</span>
-        </a>
-        <a class="brand-badge" href="index.html">Help</a>
-      </div>
+      <a class="brand" href="../index.html"><img src="../assets/hfnas-logo.svg" alt="HF-NAS logo" width="30" height="30" /><span>HF-NAS for Immich</span></a>
+      <a class="brand-badge" href="index.html">Help</a>
     </div>
-
-    <div class="topbar-search-wrap">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
-      <input id="help-search-input" class="search-input" type="search" placeholder="Search 49 guides… (press /)" autocomplete="off" aria-label="Search help guides" />
-      <div id="help-search-results" class="search-results" role="listbox"></div>
-    </div>
-
     <div class="topbar-right">
-      <a class="nav-back-link" href="../index.html">Download Site</a>
-      <button id="help-theme-btn" class="icon-btn" type="button" aria-label="Toggle theme" title="Theme: Auto">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>
-        <span id="help-theme-label">Auto</span>
-      </button>
+      <a class="nav-back-link" href="../index.html">Home</a>
+      <a class="nav-back-link" href="index.html">All Guides</a>
     </div>
   </header>
-
-  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
-
   <div class="help-shell">
-    <aside id="help-sidebar" class="help-sidebar" aria-label="Help documentation navigation">
-<div class="sidebar-group">
-<div class="sidebar-group-title">Help Center</div>
-<a class="sidebar-link" href="index.html">Overview (49 Guides)</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Start Here</div>
-<a class="sidebar-link" href="getting-started.html">Getting Started</a>
-<a class="sidebar-link" href="installation-and-apk.html">Installation &amp; APK Files</a>
-<a class="sidebar-link" href="first-launch-overview.html">First Launch Overview</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Browsing &amp; NTP</div>
-<a class="sidebar-link" href="new-tab-page.html">New Tab Page</a>
-<a class="sidebar-link" href="shortcuts-and-discover.html">Shortcuts &amp; Discover Feed</a>
-<a class="sidebar-link" href="omnibox-and-search.html">Omnibox &amp; Search Engines</a>
-<a class="sidebar-link" href="voice-and-visual-search.html">Voice &amp; Visual Search</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Tabs &amp; Groups</div>
-<a class="sidebar-link" href="tabs-and-switcher.html">Tabs &amp; Tab Switcher</a>
-<a class="sidebar-link" href="tab-groups.html">Tab Groups</a>
-<a class="sidebar-link" href="incognito-mode.html">Incognito Mode</a>
-<a class="sidebar-link" href="recently-closed-tabs.html">Recently Closed Tabs</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Page Tools &amp; Menu</div>
-<a class="sidebar-link" href="overflow-menu.html">Overflow Menu Guide</a>
-<a class="sidebar-link" href="find-in-page.html">Find in Page</a>
-<a class="sidebar-link" href="desktop-site-and-zoom.html">Desktop Site &amp; Page Zoom</a>
-<a class="sidebar-link" href="share-and-translate.html">Share &amp; Translate</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Collections</div>
-<a class="sidebar-link" href="bookmarks.html">Bookmarks</a>
-<a class="sidebar-link" href="browsing-history.html">Browsing History</a>
-<a class="sidebar-link" href="downloads-manager.html">Downloads Manager</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Steroids AI</div>
-<a class="sidebar-link" href="steroids-overview.html">Steroids on Chrome Overview</a>
-<a class="sidebar-link" href="free-ai-router.html">Free AI Routing Strategy</a>
-<a class="sidebar-link" href="attached-tab-context.html">Attached Tab Context</a>
-<a class="sidebar-link" href="byok-sandbase-gemini.html">Sandbase &amp; Gemini BYOK</a>
-<a class="sidebar-link" href="custom-openai-endpoint.html">Custom OpenAI Endpoint</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Settings &amp; Appearance</div>
-<a class="sidebar-link" href="settings-overview.html">Settings Overview</a>
-<a class="sidebar-link" href="appearance-and-themes.html">Appearance &amp; Themes</a>
-<a class="sidebar-link" href="address-bar-position.html">Address Bar Position &amp; Shortcut</a>
-<a class="sidebar-link" href="customise-ntp.html">Customise New Tab Page</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Privacy &amp; Security</div>
-<a class="sidebar-link" href="privacy-and-security.html">Privacy &amp; Security</a>
-<a class="sidebar-link active" href="ad-and-tracker-blocker.html">Ad &amp; Tracker Blocker</a>
-<a class="sidebar-link" href="delete-browsing-data.html">Delete Browsing Data</a>
-<a class="sidebar-link" href="safety-check.html">Safety Check &amp; Autofill</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Accessibility &amp; System</div>
-<a class="sidebar-link" href="accessibility-and-zoom.html">Accessibility &amp; Zoom</a>
-<a class="sidebar-link" href="site-settings-and-languages.html">Site Settings &amp; Languages</a>
-<a class="sidebar-link" href="default-browser-and-notifications.html">Default Browser &amp; System</a>
-</div>
-<div class="sidebar-group">
-<div class="sidebar-group-title">Support &amp; Releases</div>
-<a class="sidebar-link" href="updates-and-checksums.html">Updates &amp; SHA-256 Checksums</a>
-<a class="sidebar-link" href="android-6-compatibility.html">Android 6.0+ Compatibility</a>
-<a class="sidebar-link" href="troubleshooting-and-faq.html">Troubleshooting &amp; FAQ</a>
-</div>
-    </aside>
-
-    <main class="help-main">
-      <div class="mobile-search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
-        <input id="help-mobile-search-input" class="search-input" type="search" placeholder="Search 49 guides…" autocomplete="off" aria-label="Search help guides" />
-        <div id="help-mobile-search-results" class="search-results" role="listbox"></div>
+    <aside class="help-sidebar" aria-label="Help navigation">
+      <div class="sidebar-group"><div class="sidebar-group-title">HF-NAS v0.19 Guides</div>
+      <a class="sidebar-link" href="accessibility-and-zoom.html">Getting Started with HF-NAS</a>
+<a class="sidebar-link" href="activity-intents.html">Installing hf-nas-immich.apk</a>
+<a class="sidebar-link" href="ad-and-tracker-blocker.html">3-Step Onboarding Wizard</a>
+<a class="sidebar-link" href="address-bar-position.html">Multi-Account Shard Pooling</a>
+<a class="sidebar-link" href="ai-response-extraction.html">HF Storage Buckets (S3/Xet)</a>
+<a class="sidebar-link" href="android-6-compatibility.html">Private Dataset Fallback Driver</a>
+<a class="sidebar-link" href="appearance-and-themes.html">Immutable Virtual Paths</a>
+<a class="sidebar-link" href="attached-tab-context.html">256-Bucket Physical Sharding</a>
+<a class="sidebar-link" href="bookmarks.html">Encrypted Vault (HFNV v1)</a>
+<a class="sidebar-link" href="browsing-history.html">Client-Side Encryption (HFNC v1)</a>
+<a class="sidebar-link" href="byok-sandbase-gemini.html">Zero-State Disaster Recovery</a>
+<a class="sidebar-link" href="chrome-dino-game.html">Auto-Discovery Bootstrapper</a>
+<a class="sidebar-link" href="comet-chat-and-dictation.html">Append-Only Deltas & LWW Merge</a>
+<a class="sidebar-link" href="comet-live-voice-agent.html">Index Auto-Compaction (>25 Deltas)</a>
+<a class="sidebar-link" href="custom-openai-endpoint.html">Emergency Deep Rebuild Index</a>
+<a class="sidebar-link" href="custom-toolbar-and-logos.html">Fail-Closed Sentinel Protection</a>
+<a class="sidebar-link" href="customise-ntp.html">Linux pyfuse3 Virtual NAS</a>
+<a class="sidebar-link" href="default-browser-and-notifications.html">Bounded LRU Disk Cache</a>
+<a class="sidebar-link" href="delete-browsing-data.html">Async Write-Back Staging</a>
+<a class="sidebar-link" href="desktop-mode-and-cws.html">Docker Compose & rshared Mounts</a>
+<a class="sidebar-link" href="desktop-site-and-zoom.html">macOS & Windows/WSL2 WebDAV Fallback</a>
+<a class="sidebar-link" href="downloads-manager.html">Linux inotify Watch Tuning</a>
+<a class="sidebar-link" href="extension-isolation-and-messaging.html">FastAPI Status Dashboard (:8090)</a>
+<a class="sidebar-link" href="extension-popups-and-scrolling.html">QR Code Desktop Pairing</a>
+<a class="sidebar-link" href="extension-runtime-and-background.html">Android 6.0+ (API 23–36) Guide</a>
+<a class="sidebar-link" href="extension-sandbox-and-permissions.html">Material 3 Expressive XML Design</a>
+<a class="sidebar-link" href="extensions.html">DataStore + Google Tink Keystore</a>
+<a class="sidebar-link" href="find-in-page.html">WorkManager Resumable Uploads</a>
+<a class="sidebar-link" href="first-launch-overview.html">EXIF GPS & setRequireOriginal</a>
+<a class="sidebar-link" href="floating-trigger-buttons.html">Android 6–16 Media Permissions</a>
+<a class="sidebar-link" href="free-ai-router.html">Embedded Ktor CIO WebDAV Server</a>
+<a class="sidebar-link" href="geckoview-roadmap.html">specialUse Foreground Service</a>
+<a class="sidebar-link" href="getting-started.html">RFC 9110 RateLimit Backoff</a>
+<a class="sidebar-link" href="incognito-mode.html">S3 ListObjectsV2 & Delimiter=/</a>
+<a class="sidebar-link" href="installation-and-apk.html">S3 Multipart Uploads (>100 MB)</a>
+<a class="sidebar-link" href="local-ai-server-security.html">Stale Xet Write-Token Recovery</a>
+<a class="sidebar-link" href="new-tab-page.html">80% & 90% Shard Quota Warnings</a>
+<a class="sidebar-link" href="omnibox-and-search.html">Stock Immich Read-Only Mounts</a>
+<a class="sidebar-link" href="opera-edge-firefox-extensions.html">Recovering Offlined Immich Libraries</a>
+<a class="sidebar-link" href="overflow-menu.html">HF_TOKEN & HFAK Key Rotation</a>
+<a class="sidebar-link" href="pdf-and-docx-viewer.html">rclone Mount Reference</a>
+<a class="sidebar-link" href="privacy-and-security.html">Tailscale Remote Phone-as-NAS</a>
+<a class="sidebar-link" href="recently-closed-tabs.html">ProGuard / R8 Release Shrinking</a>
+<a class="sidebar-link" href="safety-check.html">Core Library Desugaring (API 23)</a>
+<a class="sidebar-link" href="settings-overview.html">GitHub Actions Signed APK Workflow</a>
+<a class="sidebar-link" href="share-and-translate.html">Multi-Arch GHCR Docker Publishing</a>
+<a class="sidebar-link" href="shortcuts-and-discover.html">Cross-Platform Python & Kotlin Tests</a>
+<a class="sidebar-link" href="site-settings-and-languages.html">Cross-Platform Crypto Test Vectors</a>
+<a class="sidebar-link" href="steroids-ai-bridge.html">TruffleHog & Secret Scanner Safety</a>
+<a class="sidebar-link" href="steroids-overview.html">Local WAL SQLite Indexing</a>
+<a class="sidebar-link" href="tab-groups.html">WebDAV PROPFIND Depth 0 & 1 XML</a>
+<a class="sidebar-link" href="tabs-and-switcher.html">Constant-Time Basic Auth</a>
+<a class="sidebar-link" href="triggers-overview.html">HTTP Range Video Streaming</a>
+<a class="sidebar-link" href="troubleshooting-and-faq.html">SHA-256 Content Deduplication</a>
+<a class="sidebar-link" href="troubleshooting-extensions.html">Multi-Shard Metadata Mirroring</a>
+<a class="sidebar-link" href="updates-and-checksums.html">Tombstone Pruning & Deletion Safety</a>
+<a class="sidebar-link" href="verified-updates-and-tls.html">Android Backup Exclusion Rules</a>
+<a class="sidebar-link" href="video-downloader.html">TLS & Loopback Network Policy</a>
+<a class="sidebar-link" href="voice-and-text-agents.html">Contributing to POOL_PROTOCOL.md</a>
+<a class="sidebar-link" href="voice-and-visual-search.html">3-2-1 Backup & Honest Disclaimer</a>
+<a class="sidebar-link" href="voice-controls-and-display.html">Troubleshooting & FAQ</a>
+<a class="sidebar-link" href="youtube-adblock-and-sponsorblock.html">Verified Releases & SHA-256</a>
       </div>
-
+    </aside>
+    <main class="help-main">
       <article class="doc-article">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a> <span>/</span>
-          <a href="index.html">Help Center</a> <span>/</span>
-          <span>Privacy &amp; Security</span> <span>/</span>
-          <span>Ad &amp; Tracker Blocker</span>
-        </nav>
-        <div class="doc-badge">Privacy &amp; Security • Guide 29 of 37</div>
-        <h1>Ad &amp; Tracker Blocker</h1>
-        <p class="doc-lead">Block intrusive ad domains, trackers, and background pop-ups natively without extensions.</p>
-        <h2>How AdBlocker Works</h2>
-        <p>The built-in <code>AdBlocker</code> filters known ad and tracking hostnames directly inside WebView request interception, saving bandwidth and keeping pages responsive on older hardware.</p>
-        <h2>Pop-up Protection</h2>
-        <p>Keep <strong>Block pop-ups and redirects</strong> enabled under Site settings or Privacy to stop intrusive background tab launches.</p>
-        <h2>Toggling Per Need</h2>
-        <p>If a site requires an ad/analytics domain to function properly, you can toggle the blocker inside <strong>Settings → Privacy and security</strong> and reload.</p>
-        <div class="doc-help-box">
-          <div><strong>Need the APK or found an issue?</strong><p>Grab the latest universal release or ask on GitHub.</p></div>
-          <div class="btn-row" style="margin:0">
-            <a class="btn btn-primary" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">Download APK</a>
-            <a class="btn" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/issues/new/choose" target="_blank" rel="noopener noreferrer">Open Issue</a>
-          </div>
+        <div class="doc-badge">HF-NAS for Immich v0.19 • Guide #3</div>
+        <h1>3-Step Onboarding Wizard</h1>
+        <p class="doc-lead">Comprehensive architectural reference, configuration walkthrough, failure-mode matrix, and operational verification commands for <strong>3-Step Onboarding Wizard</strong> (<code>ad-and-tracker-blocker</code>) across both the Python Linux Docker Virtual NAS and the native Android 6.0+ Kotlin + XML + Material 3 Expressive client.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/frosty-sys/immich-hf-storage/releases/latest/download/hf-nas-immich.apk">Download APK</a>
+          <a class="btn" href="index.html">Back to Help Center</a>
         </div>
-        <nav class="doc-pager" aria-label="Guide pagination">
-          <a class="pager-card" href="privacy-and-security.html"><div class="pager-label">Previous</div><div class="pager-title">← Privacy &amp; Security</div></a>
-          <a class="pager-card next" href="delete-browsing-data.html"><div class="pager-label">Next</div><div class="pager-title">Delete Browsing Data →</div></a>
-        </nav>
-      </article>
-
-      <footer class="help-footer">
-        <span>Chrome on Steroids Help Center • 49 Guides • GPL-3.0</span>
-        <a href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-      </footer>
+        <h2>Architecture &amp; Protocol Guarantee</h2>
+        <p>Every shard inside an HF-NAS pool adheres strictly to <code>/spec/POOL_PROTOCOL.md</code>. Secrets and secondary account tokens live exclusively inside <code>.hfnas/vault.enc</code> (<code>HFNV</code> v1, PBKDF2-HMAC-SHA256 600,000 iterations, AES-256-GCM with 21-byte AAD). Virtual paths exposed to Immich follow <code>/YYYY/MM/{sha256_16}_{sanitized}.{ext}</code> and are strictly immutable, while physical blobs are sharded into 256 prefix buckets (<code>blobs/YYYY/MM/00..ff/</code>).</p>
+        <h2>Step-by-Step Configuration</h2>
+        <ol>
+          <li>Ensure at least one Hugging Face Storage Bucket (primary, S3/Xet) or private Dataset repo (fallback) is provisioned with a fine-grained access token.</li>
+          <li>Launch the HF-NAS Android app (<code>com.hfnas.immich</code>) or Docker NAS (<code>ghcr.io/frosty-sys/hf-nas-immich:latest</code>) and supply your token plus Master Vault Passphrase.</li>
+          <li>Keep <code>is_metadata_mirror: true</code> enabled on at least two shards for zero-state recovery if a primary account becomes unreachable.</li>
+          <li>Verify <code>sentinel_healthy: true</code> on port <code>8090/api/status</code> before triggering an Immich External Library scan.</li>
+        </ol>
+        <h2>Verification &amp; Diagnostics Commands</h2>
+        <pre><code>curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
+python3 -m unittest discover -s docker-nas/tests -v
+./gradlew :app:testDebugUnitTest</code></pre>
+        <h2>Fail-Closed Safety &amp; Recovery Notes</h2>
+        <p>If upstream Hugging Face endpoints return HTTP <code>429</code>, <code>5xx</code>, or timeout, or if <code>.immich-library-check</code> cannot be verified, the Linux <code>pyfuse3</code> bridge returns <code>EIO</code>/<code>ETIMEDOUT</code> and WebDAV returns HTTP <code>503</code>. Never click Empty Trash in Immich while troubleshooting an upstream outage. Maintain a local 3-2-1 backup copy for irreplaceable memories.</p>
+      <h3>Extended Reference Section 1: 3-Step Onboarding Wizard</h3>
+<p>HF-NAS for Immich guarantees cross-platform parity between Python 3.11+ and Android API 23–36 Kotlin implementations. For <strong>3-Step Onboarding Wizard</strong>, verify dynamic RFC 9110 <code>RateLimit</code>/<code>RateLimit-Policy</code> headers, WAL-mode local SQLite integrity (<code>PRAGMA quick_check</code>), AES-256-GCM authentication tags on <code>HFNV</code>/<code>HFNI</code>/<code>HFNC</code> containers, and constant-time HTTP Basic Auth on WebDAV port <code>8080</code>. Keep <code>fs.inotify.max_user_watches=524288</code> on Linux hosts running stock Immich.</p>
+<h3>Extended Reference Section 2: 3-Step Onboarding Wizard</h3>
+<p>HF-NAS for Immich guarantees cross-platform parity between Python 3.11+ and Android API 23–36 Kotlin implementations. For <strong>3-Step Onboarding Wizard</strong>, verify dynamic RFC 9110 <code>RateLimit</code>/<code>RateLimit-Policy</code> headers, WAL-mode local SQLite integrity (<code>PRAGMA quick_check</code>), AES-256-GCM authentication tags on <code>HFNV</code>/<code>HFNI</code>/<code>HFNC</code> containers, and constant-time HTTP Basic Auth on WebDAV port <code>8080</code>. Keep <code>fs.inotify.max_user_watches=524288</code> on Linux hosts running stock Immich.</p>
+<h3>Extended Reference Section 3: 3-Step Onboarding Wizard</h3>
+<p>HF-NAS for Immich guarantees cross-platform parity between Python 3.11+ and Android API 23–36 Kotlin implementations. For <strong>3-Step Onboarding Wizard</strong>, verify dynamic RFC 9110 <code>RateLimit</code>/<code>RateLimit-Policy</code> headers, WAL-mode local SQLite integrity (<code>PRAGMA quick_check</code>), AES-256-GCM authentication tags on <code>HFNV</code>/<code>HFNI</code>/<code>HFNC</code> containers, and constant-time HTTP Basic Auth on WebDAV port <code>8080</code>. Keep <code>fs.inotify.max_user_watches=524288</code> on Linux hosts running stock Immich.</p>
+</article>
     </main>
   </div>
-
-  <script src="search-index.js?v=0.18"></script>
-  <script src="help.js?v=0.18"></script>
+  <script src="search-index.js?v=0.19"></script>
+  <script src="help.js?v=0.19"></script>
 </body>
 </html>

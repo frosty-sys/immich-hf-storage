@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="sharedpref" path="steroids_ai_router_prefs.xml" />
-        <exclude domain="sharedpref" path="cos_extensions_store.xml" />
-        <exclude domain="sharedpref" path="chrome_on_steroids_prefs.xml" />
-        <exclude domain="sharedpref" path="chrome_store.xml" />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="datastore" />
+        <exclude domain="database" path="hfnas_index.db" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="sharedpref" path="steroids_ai_router_prefs.xml" />
-        <exclude domain="sharedpref" path="cos_extensions_store.xml" />
-        <exclude domain="sharedpref" path="chrome_on_steroids_prefs.xml" />
-        <exclude domain="sharedpref" path="chrome_store.xml" />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="datastore" />
+        <exclude domain="database" path="hfnas_index.db" />
     </device-transfer>
 </data-extraction-rules>

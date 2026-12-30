@@ -1,45 +1,21 @@
 plugins {
   alias(libs.plugins.android.application)
+  alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-  namespace = "com.frostysys"
+  namespace = "com.hfnas.immich"
   compileSdk { version = release(37) }
 
   defaultConfig {
-    applicationId = "com.frostysys.chromeonsteroids"
+    applicationId = "com.hfnas.immich"
     minSdk = 23
     targetSdk = 36
-    versionCode = 22
-    versionName = "0.18"
+    versionCode = 23
+    versionName = "0.19"
 
     vectorDrawables.useSupportLibrary = true
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-  }
-
-  flavorDimensions += listOf("distribution", "engine")
-  productFlavors {
-    create("github") {
-      isDefault = true
-      dimension = "distribution"
-      buildConfigField("boolean", "IS_FDROID", "false")
-    }
-    create("fdroid") {
-      dimension = "distribution"
-      buildConfigField("boolean", "IS_FDROID", "true")
-    }
-    create("gecko") {
-      isDefault = true
-      dimension = "engine"
-      buildConfigField("boolean", "HAS_GECKOVIEW", "true")
-      buildConfigField("String", "GECKOVIEW_VERSION", "\"162.0.20261214154921\"")
-    }
-    create("webview") {
-      dimension = "engine"
-      applicationId = "com.frostysys.chromeonsteroids2"
-      buildConfigField("boolean", "HAS_GECKOVIEW", "false")
-      buildConfigField("String", "GECKOVIEW_VERSION", "\"\"")
-    }
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -76,6 +52,7 @@ android {
   }
 
   compileOptions {
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
   }
@@ -92,30 +69,16 @@ android {
     includeInBundle = true
   }
 
-  val enableGeckoAbiSplits =
-    project.findProperty("enableGeckoAbiSplits")?.toString()?.toBoolean() == true
-  if (enableGeckoAbiSplits) {
-    splits {
-      abi {
-        isEnable = true
-        reset()
-        include("arm64-v8a", "armeabi-v7a", "x86_64")
-        isUniversalApk = true
-      }
-    }
-  }
-
   packaging {
-    jniLibs {
-      useLegacyPackaging = true
-    }
     resources {
       excludes += listOf(
         "META-INF/DEPENDENCIES",
         "META-INF/LICENSE*",
         "META-INF/NOTICE*",
         "META-INF/INDEX.LIST",
-        "META-INF/*.kotlin_module"
+        "META-INF/*.kotlin_module",
+        "META-INF/AL2.0",
+        "META-INF/LGPL2.1"
       )
     }
   }
@@ -128,6 +91,8 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 dependencies {
+  coreLibraryDesugaring(libs.desugar.jdk.libs)
+
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.appcompat)
   implementation(libs.google.material)
@@ -135,12 +100,25 @@ dependencies {
   implementation(libs.androidx.recyclerview)
   implementation(libs.androidx.swiperefreshlayout)
   implementation(libs.androidx.activity.ktx)
+  implementation(libs.androidx.fragment.ktx)
   implementation(libs.androidx.lifecycle.runtime.ktx)
-  implementation(libs.androidx.webkit)
+  implementation(libs.androidx.datastore)
+  implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.work.runtime.ktx)
+  implementation(libs.androidx.exifinterface)
+
+  implementation(libs.google.tink.android)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
-  add("geckoImplementation", libs.geckoview)
+  implementation(libs.kotlinx.serialization.json)
+
+  implementation(libs.ktor.server.core)
+  implementation(libs.ktor.server.cio)
+  implementation(libs.slf4j.nop)
+
+  implementation(libs.coil)
+  implementation(libs.zxing.core)
 
   testImplementation(libs.junit)
   testImplementation(libs.androidx.core)

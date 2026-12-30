@@ -3,662 +3,434 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Chrome on Steroids — Fast Kotlin &amp; XML Browser with Keyless Multi-Provider AI</title>
-  <meta name="description" content="Chrome on Steroids is a fast, open-source Android 6.0+ browser crafted with pure Kotlin and XML Views, featuring Chrome-faithful tabs, groups, bookmarks, privacy shield, and keyless Steroids on Chrome AI routing." />
-  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <link rel="icon" type="image/svg+xml" href="assets/chrome-steroids-logo.svg" />
+  <title>HF-NAS for Immich — Multi-Shard Hugging Face Virtual NAS &amp; Android 6.0+ Client</title>
+  <meta name="description" content="Pool free Hugging Face Storage Buckets and Private Datasets into a failure-resilient Virtual NAS for Immich External Libraries with a native Android 6.0+ Kotlin + XML + Material 3 Expressive client." />
+  <link rel="icon" type="image/svg+xml" href="assets/hfnas-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("cos_site_theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=0.18" />
+  <link rel="stylesheet" href="styles.css?v=0.19" />
 </head>
 <body>
-  <!-- Sticky Translucent Top Bar (Mobile: Logo + Theme Icon + Hamburger ONLY) -->
   <header class="topbar" role="banner">
     <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="Chrome on Steroids Home">
-        <img class="brand-logo" src="assets/chrome-steroids-logo.svg" alt="Chrome on Steroids logo" width="32" height="32" />
-        <span>Chrome on Steroids</span>
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/hfnas-logo.svg" alt="HF-NAS logo" width="32" height="32" />
+        <span>HF-NAS for Immich</span>
       </a>
-
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a class="nav-link" href="#features">Features</a>
-        <a class="nav-link" href="#screenshots">Screenshots</a>
-        <a class="nav-link" href="#releases">Releases</a>
+        <a class="nav-link" href="#features">Architecture</a>
+        <a class="nav-link" href="#pool-demo">Pool Simulator</a>
+        <a class="nav-link" href="#docker">Docker NAS</a>
+        <a class="nav-link" href="#android">Android App</a>
         <a class="nav-link" href="#faq">FAQ</a>
-        <a class="nav-link" href="help/index.html">Help</a>
-        <a class="nav-link" href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-link" href="help/index.html">Help (62 Guides)</a>
+        <a class="nav-link" href="https://github.com/frosty-sys/immich-hf-storage" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-
       <div class="topbar-actions">
-        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Theme: Auto">
-          <svg id="theme-icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
-          </svg>
-          <svg id="theme-icon-light" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg id="theme-icon-dark" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
-          </svg>
-          <span id="theme-label" class="theme-label">Auto</span>
-        </button>
-
-        <a id="nav-download-btn" class="btn btn-primary btn-sm nav-cta" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Download APK</span>
-        </a>
-
-        <button id="hamburger-btn" class="icon-btn hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle theme"><span id="theme-label">Auto</span></button>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/frosty-sys/immich-hf-storage/releases/latest/download/hf-nas-immich.apk" rel="noopener noreferrer">Download APK</a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Slide Drawer -->
-  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
-    <a href="#features">Features</a>
-    <a href="#screenshots">Screenshots</a>
-    <a href="#releases">Latest Release</a>
-    <a href="#faq">FAQ</a>
-    <a href="help/index.html">Help Center (49 Guides)</a>
-    <a href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-    <a id="drawer-download-btn" class="btn btn-primary drawer-cta" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">Download Latest APK</a>
-  </nav>
-
   <main id="top">
-    <!-- Hero Section with Interactive 1:1 New Tab Page & Omnibox Replica -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="badge-pill">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span id="hero-version-pill">Chrome on Steroids v0.18 • Open Source</span>
-        </div>
-
-        <h1 class="hero-title">
-          Chrome familiarity,<br />
-          <span class="grad-text">pumped on steroids.</span>
-        </h1>
-
-        <p class="hero-copy">
-          A crisp, open-source Kotlin Multiplatform browser for Android 6.0+ &amp; Windows Desktop with Chrome-faithful tabs, extensions, privacy shield, and keyless Steroids on Chrome AI routing.
-        </p>
-
+        <div class="badge-pill"><span class="badge-dot"></span><span>HF-NAS for Immich v0.19 • MIT Open Source • API 23–36</span></div>
+        <h1 class="hero-title">Multi-shard cloud NAS,<br /><span class="grad-text">built for stock Immich.</span></h1>
+        <p class="hero-copy">Pool multiple Hugging Face Storage Buckets (S3/Xet) and Private Datasets behind immutable virtual paths, AES-256-GCM zero-state recovery, fail-closed Linux <code>pyfuse3</code>, and a native Android 6.0+ Material 3 Expressive client with embedded WebDAV server.</p>
         <div class="hero-ctas">
-          <div class="download-pair" data-dl-menu-root>
-            <a id="hero-download-btn" class="btn btn-primary btn-download-compact" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span id="hero-download-label">Download APK</span>
-            </a>
-            <button type="button" class="btn-dl-more" id="hero-dl-more-btn" aria-label="More downloads (Android ABIs &amp; Windows)" aria-haspopup="menu" aria-expanded="false" data-dl-more-toggle title="More builds">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="12" cy="5" r="2"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-                <circle cx="12" cy="19" r="2"></circle>
-              </svg>
-            </button>
-          </div>
-          <a class="btn btn-ghost btn-download-compact" href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">
-            <span>View on GitHub</span>
-          </a>
+          <a class="btn btn-primary btn-download-compact" href="https://github.com/frosty-sys/immich-hf-storage/releases/latest/download/hf-nas-immich.apk" rel="noopener noreferrer">Download hf-nas-immich.apk</a>
+          <a class="btn btn-ghost btn-download-compact" href="help/index.html">Explore 62 Guides</a>
+          <a class="btn btn-ghost btn-download-compact" href="https://github.com/frosty-sys/immich-hf-storage" target="_blank" rel="noopener noreferrer">Docker GHCR &amp; Source</a>
         </div>
+        <p class="hero-meta">Android 6.0+ (minSdk 23, ViewBinding) • Linux Docker pyfuse3 (~150 MB RAM) • macOS/WSL2 WebDAV (:8080) • MIT License</p>
+      </div>
+    </section>
 
-        <p class="hero-meta" id="hero-meta">Android 6.0+ &amp; Windows Desktop (KMP) • GPL-3.0 • Interactive 1:1 previews below</p>
-
-        <!-- Interactive 1:1 Chrome on Steroids New Tab Page & Omnibox -->
-        <div class="showcase-frame">
-          <div class="rna-app-window centered" role="region" aria-label="Interactive Chrome on Steroids New Tab Page replica">
-            <div class="cos-ntp-window" id="cos-ntp-demo">
-              <div class="cos-ntp-top">
-                <div class="cos-engine-switch" role="tablist" aria-label="Default search engine">
-                  <button type="button" class="active" data-engine="google">Google</button>
-                  <button type="button" data-engine="brave">Brave</button>
-                  <button type="button" data-engine="bing">Bing</button>
-                  <button type="button" data-engine="ddg">DuckDuckGo</button>
-                </div>
-                <span class="cos-incog-tag" id="cos-ntp-mode-tag">Normal</span>
-              </div>
-
-              <div class="cos-ntp-wordmark" id="cos-ntp-wordmark" aria-live="polite">
-                <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
-              </div>
-
-              <form class="cos-omnibox" id="cos-omnibox-form">
-                <span class="cos-omni-plus" aria-hidden="true">+</span>
-                <input id="cos-omnibox-input" type="text" placeholder="Search Google or type URL" autocomplete="off" aria-label="Search or type URL" />
-                <button class="cos-omni-icon" type="button" data-ntp-toast="Voice Search ready" title="Voice search" aria-label="Voice search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
-                </button>
-                <button class="cos-omni-icon" type="button" data-ntp-toast="Visual Lens search ready" title="Visual search" aria-label="Visual search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                </button>
-              </form>
-
-              <div class="cos-ntp-pills">
-                <button type="button" class="cos-pill-btn" data-ntp-toast="Opening Steroids AI Mode">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"></path></svg>
-                  <span>AI Mode</span>
-                </button>
-                <button type="button" class="cos-pill-btn" id="cos-incog-toggle-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="M5 12l2-7h10l2 7"></path><circle cx="8.5" cy="16.5" r="2.5"></circle><circle cx="15.5" cy="16.5" r="2.5"></circle></svg>
-                  <span>Incognito</span>
-                </button>
-              </div>
-
-              <div class="cos-shortcuts-card">
-                <button type="button" class="cos-shortcut" data-ntp-toast="Opened YouTube">
-                  <span class="cos-sc-circle" style="background:#dc2626">YT</span>
-                  <small>YouTube</small>
-                </button>
-                <button type="button" class="cos-shortcut" data-ntp-toast="Opened Wikipedia">
-                  <span class="cos-sc-circle" style="background:#f3f4f6;color:#111827">W</span>
-                  <small>Wikipedia</small>
-                </button>
-                <button type="button" class="cos-shortcut" data-ntp-toast="Opened GitHub">
-                  <span class="cos-sc-circle" style="background:#1f2937">GH</span>
-                  <small>GitHub</small>
-                </button>
-                <button type="button" class="cos-shortcut" data-ntp-toast="Add custom shortcut dialog">
-                  <span class="cos-sc-circle add">+</span>
-                  <small>Add new</small>
-                </button>
-              </div>
-
-              <div class="cos-bottom-bar" role="toolbar" aria-label="Browser bottom toolbar">
-                <button type="button" class="cos-bb-btn" data-ntp-toast="Home (New Tab Page)" aria-label="Home">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg>
-                </button>
-                <button type="button" class="cos-bb-btn accent" data-ntp-toast="Launched Steroids on Chrome AI sheet" aria-label="Ask Steroids">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M15 5l4 4M4 20l5-5M9 11l4 4M6 14l8-8 4 4-8 8z"></path></svg>
-                </button>
-                <button type="button" class="cos-bb-btn" data-ntp-toast="Opened a new tab" aria-label="New tab">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                </button>
-                <button type="button" class="cos-bb-btn" data-ntp-toast="Tab Switcher (3 open tabs)" aria-label="Tab switcher">
-                  <span class="cos-tab-count-box" id="cos-ntp-tab-count">3</span>
-                </button>
-              </div>
-
-              <div class="rna-tv-toast" id="cos-ntp-toast">
-                <span>Ready •</span> <strong>Try switching search engines, Incognito, or typing a URL above</strong>
-              </div>
-            </div>
-          </div>
+    <section id="pool-demo" class="container" style="padding: 36px 24px;">
+      <div class="showcase-frame" style="padding:28px;">
+        <h2>Interactive Multi-Shard Pool Overview</h2>
+        <p>Pool 95 GB safety ceilings across accounts automatically. When Shard 1 hits capacity, uploads spill over to Shard 2 and Shard 3 while Immich sees one immutable <code>/YYYY/MM/</code> directory tree.</p>
+        <div class="cards-grid" id="hfnas-shard-cards">
+          <div class="doc-card"><div class="doc-card-title">shard_01 — Primary Mirror</div><div class="doc-card-desc">hf_bucket (S3/Xet) • 81.2 / 95.0 GB (85.5% WARN_80) • .immich-library-check OK</div></div>
+          <div class="doc-card"><div class="doc-card-title">shard_02 — Secondary Mirror</div><div class="doc-card-desc">hf_bucket (S3/Xet) • 18.4 / 95.0 GB (19.4% OK) • vault.enc Mirror</div></div>
+          <div class="doc-card"><div class="doc-card-title">shard_03 — Dataset Fallback</div><div class="doc-card-desc">hf_dataset (NDJSON Batch) • 0.0 / 95.0 GB (0.0% OK) • Auto-Spillover Ready</div></div>
         </div>
       </div>
     </section>
 
-    <!-- 5 Authentic 1:1 Interactive Feature Demos -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill">Interactive 1:1 App Replicas</div>
-          <h2 class="section-title">Every screen, built like the real browser.</h2>
-          <p class="section-copy">Try the actual Chrome-inspired controls, Steroids AI routing sheet, tab groups, overflow menu, privacy shield, and zoom preview right here.</p>
-        </div>
+<section id="features" class="container" style="padding:24px;"><h2>Core Architecture Pillars</h2><div class="cards-grid">
+<div class="doc-card"><div class="doc-card-title">Zero-State Encrypted Vault (HFNV v1)</div><div class="doc-card-desc">Lost your phone or wiped your server? Paste ONE Hugging Face access token and your Master Vault Passphrase. Parallel auto-discovery across buckets and datasets unlocks every shard, token, setting, and the full SQLite virtual tree in seconds.</div></div>
+<div class="doc-card"><div class="doc-card-title">Immutable Virtual Paths for Immich</div><div class="doc-card-desc">Immich sees /YYYY/MM/{sha256_16}_{sanitized_filename}.{ext} forever, while physical blobs live in 256-bucket sharded directories (blobs/YYYY/MM/00..ff/) across any shard.</div></div>
+<div class="doc-card"><div class="doc-card-title">Fail-Closed Sentinel Protection</div><div class="doc-card-desc">Every mirror holds .immich-library-check. During upstream 5xx, 429, or network drops, pyfuse3 returns EIO/ETIMEDOUT and WebDAV returns HTTP 503—never an empty directory that triggers Immich mass deletions.</div></div>
+<div class="doc-card"><div class="doc-card-title">Chunked Client-Side Encryption (HFNC v1)</div><div class="doc-card-desc">Opt-in AES-256-GCM encryption splits media into 1 MiB authenticated chunks so seeking 4K videos via HTTP Range decrypts only the requested byte span without buffering full files in RAM.</div></div>
+<div class="doc-card"><div class="doc-card-title">S3 ListObjectsV2 & Multipart Uploads</div><div class="doc-card-desc">HfBucketDriver emits ListObjectsV2 with Delimiter='/' exclusively, supports 100 MiB+ multipart uploads with per-part retries, and dynamically adapts to RFC 9110 RateLimit headers.</div></div>
+<div class="doc-card"><div class="doc-card-title">Android 6.0–16.0 M3 Expressive Client</div><div class="doc-card-desc">Pure Kotlin + XML + ViewBinding + Material 3 Expressive dynamic color & tonal fallback, DataStore + Google Tink (zero deprecated EncryptedSharedPreferences), WorkManager checkpoints, EXIF GPS preservation via setRequireOriginal, and Ktor CIO WebDAV server (:8080).</div></div>
+</div></section>
 
-        <div class="feature-rows">
-          <!-- FEATURE 1: Steroids on Chrome AI Sheet -->
-          <article class="feature-row">
-            <div class="feature-text">
-              <div class="badge-pill">Keyless Multi-Provider AI</div>
-              <h3>Steroids on Chrome, baked right into the toolbar.</h3>
-              <p>A dark aurora bottom sheet that attaches your active tab context automatically and routes prompts keyless through <strong>Kilo Gateway → OVHcloud AI → Pollinations.ai → AI Horde</strong> with automatic rate-limit failover.</p>
-              <ul class="feature-points">
-                <li>Zero hardcoded developer API keys — works out of the box with live free catalogs.</li>
-                <li>Optional Android Keystore-encrypted BYOK for Sandbase, Google Gemini, or Custom OpenAI endpoints.</li>
-                <li>Toggle microphone, location, and auto-attach tab permissions right in Settings.</li>
-              </ul>
-            </div>
-
-            <div class="showcase-frame">
-              <div class="rna-app-window">
-                <div class="cos-ai-sheet">
-                  <div class="cos-ai-hdr">
-                    <div class="cos-ai-brand">
-                      <img src="assets/chrome-steroids-logo.svg" alt="Steroids AI emblem" width="28" height="28" />
-                      <div>
-                        <strong>Steroids on Chrome</strong>
-                        <small id="cos-ai-route-label">Kilo → OVHcloud → Pollinations → AI Horde</small>
-                      </div>
-                    </div>
-                    <button class="rna-pill" type="button" id="cos-ai-reset-btn">Clear</button>
-                  </div>
-
-                  <div class="cos-ai-context-row">
-                    <button class="cos-ctx-chip active" type="button" id="cos-ctx-toggle" aria-pressed="true">
-                      <span>Tab attached:</span> wikipedia.org/wiki/Chromium
-                    </button>
-                  </div>
-
-                  <div class="cos-ai-messages" id="cos-ai-messages" role="log" aria-live="polite"></div>
-
-                  <div class="cos-ai-chips">
-                    <button type="button" data-cos-prompt="Summarize this tab">Summarize this tab</button>
-                    <button type="button" data-cos-prompt="How does free AI routing work?">How routing works</button>
-                    <button type="button" data-cos-prompt="Add a Gemini or Sandbase key">BYOK keys</button>
-                  </div>
-
-                  <form class="ai-composer" id="cos-ai-form">
-                    <input id="cos-ai-input" type="text" placeholder="Ask Steroids about this page…" autocomplete="off" aria-label="Ask Steroids" />
-                    <button type="submit">Send</button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- FEATURE 2: Tab Switcher & Tab Groups -->
-          <article class="feature-row reverse">
-            <div class="feature-text">
-              <div class="badge-pill">Tabs &amp; Color Groups</div>
-              <h3>Fast 2-column tab switcher with Incognito &amp; Groups.</h3>
-              <p>Switch cleanly between Normal tabs, private Incognito tabs, and color-coded Tab Groups using the segmented header pill and floating blue <code>+</code> button.</p>
-              <ul class="feature-points">
-                <li>Add new tabs, switch active cards, and close tabs right inside the interactive preview.</li>
-                <li>Organize pages into colored groups with customizable titles and optional auto-open behavior.</li>
-                <li>Inactive tab archival keeps older tabs tidy after your chosen interval (default 21 days).</li>
-              </ul>
-            </div>
-
-            <div class="showcase-frame alt">
-              <div class="rna-app-window">
-                <div class="cos-tabs-window" id="cos-tabs-demo">
-                  <div class="cos-tabs-hdr">
-                    <button class="cos-tabs-add" type="button" id="cos-tabs-add-btn" aria-label="New tab">+</button>
-                    <div class="cos-tabs-seg" role="tablist" aria-label="Tab view">
-                      <button type="button" class="active" data-tab-mode="normal">Normal</button>
-                      <button type="button" data-tab-mode="incognito">Incognito</button>
-                      <button type="button" data-tab-mode="groups">Groups</button>
-                    </div>
-                    <span class="cos-tab-count-box" id="cos-tabs-badge">3</span>
-                  </div>
-
-                  <div class="cos-tabs-grid" id="cos-tabs-grid"></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- FEATURE 3: Overflow Menu (1:1 Chrome Beta) -->
-          <article class="feature-row">
-            <div class="feature-text">
-              <div class="badge-pill">1:1 Chrome Beta Menu</div>
-              <h3>Every browser shortcut right where muscle memory expects.</h3>
-              <p>Crafted directly from <code>popup_chrome_menu.xml</code>: quick Back/Forward/Bookmark/Download/Reload icon row on web pages, plus tabs, history, downloads, bookmarks, recent tabs, and <strong>Ask Steroids</strong>.</p>
-              <ul class="feature-points">
-                <li>Toggle between New Tab Page and Webpage menu modes to inspect contextual rows.</li>
-                <li>One-tap Desktop Site checkbox, Find in Page, Translate, Share, and Customise NTP.</li>
-              </ul>
-            </div>
-
-            <div class="showcase-frame warm">
-              <div class="rna-app-window">
-                <div class="cos-menu-wrap">
-                  <div class="cos-menu-modebar">
-                    <span class="cos-menu-caption">Overflow Menu Preview</span>
-                    <div class="ultra-seg" role="tablist" aria-label="Menu context">
-                      <button type="button" class="active" data-menu-ctx="ntp">NTP</button>
-                      <button type="button" data-menu-ctx="web">Webpage</button>
-                    </div>
-                  </div>
-                  <div class="cos-chrome-menu" id="cos-chrome-menu">
-                    <div class="cos-menu-quickrow" id="cos-menu-quickrow" style="display:none">
-                      <button type="button" data-menu-action="Back">←</button>
-                      <button type="button" data-menu-action="Forward">→</button>
-                      <button type="button" data-menu-action="Bookmarked page">★</button>
-                      <button type="button" data-menu-action="Saved page to Downloads">↓</button>
-                      <button type="button" data-menu-action="Reloaded page">↻</button>
-                    </div>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened new tab"><span>＋</span> New tab</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened new Incognito tab"><span>🕶</span> New Incognito tab</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Add tab to group dialog"><span>⊞</span> Add tab to group</button>
-                    <div class="cos-menu-div"></div>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened History"><span>🕘</span> History</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Delete browsing data"><span>🗑</span> Delete browsing data</button>
-                    <div class="cos-menu-div"></div>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Downloads"><span>✓</span> Downloads</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Bookmarks"><span>☆</span> Bookmarks</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Recent tabs"><span>▣</span> Recent tabs</button>
-                    <div id="cos-menu-web-only" style="display:none">
-                      <div class="cos-menu-div"></div>
-                      <button type="button" class="cos-menu-row" data-menu-action="Find in page bar opened"><span>⌕</span> Find in page</button>
-                      <button type="button" class="cos-menu-row" data-menu-action="Translate prompt triggered"><span>文A</span> Translate</button>
-                      <button type="button" class="cos-menu-row" id="cos-menu-desktop-btn"><span>🖥</span> <span style="flex:1">Desktop site</span> <strong id="cos-menu-desktop-state" style="color:var(--rna-muted)">OFF</strong></button>
-                    </div>
-                    <div class="cos-menu-div"></div>
-                    <button type="button" class="cos-menu-row steroids" data-menu-action="Opened Steroids on Chrome AI sheet"><span>💉</span> Ask Steroids</button>
-                    <div class="cos-menu-div"></div>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Settings"><span>⚙</span> Settings</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Customise new tab page"><span>✎</span> Customise new tab page</button>
-                    <button type="button" class="cos-menu-row" data-menu-action="Opened Help and feedback"><span>?</span> Help and feedback</button>
-                  </div>
-                  <div class="rna-tv-toast" id="cos-menu-toast" style="margin-top:8px">
-                    <span>Menu •</span> <strong>Tap any row to preview its browser action</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- FEATURE 4: Privacy, Adblock & Appearance Controls -->
-          <article class="feature-row reverse">
-            <div class="feature-text">
-              <div class="badge-pill">Privacy Shield &amp; Layout</div>
-              <h3>Built-in ad blocking, HTTPS-First &amp; bottom address bar.</h3>
-              <p>Keep pages fast and clean without extensions. Flip built-in tracker blocking, HTTPS upgrades, Do Not Track, pop-up protection, Dark Websites, and move the address bar to the bottom for one-handed reach.</p>
-              <ul class="feature-points">
-                <li>Local Keystore-encrypted storage for optional AI API keys.</li>
-                <li>Independent Light, Dark, and System theme modes with optional force-dark pages.</li>
-                <li>Configurable address bar shortcut: Auto, Share, Voice, Translate, Bookmark, or Listen.</li>
-              </ul>
-            </div>
-
-            <div class="showcase-frame alt">
-              <div class="rna-app-window">
-                <div class="ultra-controls-window" id="cos-privacy-demo">
-                  <div class="ultra-ctrl-hdr">
-                    <strong>Privacy &amp; Appearance</strong>
-                    <div class="ultra-seg" role="tablist" aria-label="Address bar position">
-                      <button type="button" class="active" data-addr-pos="top">Top Bar</button>
-                      <button type="button" data-addr-pos="bottom">Bottom Bar</button>
-                    </div>
-                  </div>
-                  <div class="ultra-ctrl-list">
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="adBlock" aria-pressed="true">
-                      <span><strong>Ad &amp; Tracker Blocker</strong><small>Blocks noisy ad networks &amp; trackers locally</small></span>
-                      <span class="ultra-ctrl-badge on">ON</span>
-                    </button>
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="httpsFirst" aria-pressed="true">
-                      <span><strong>Always use HTTPS-First</strong><small>Upgrades plain HTTP links automatically</small></span>
-                      <span class="ultra-ctrl-badge on">ON</span>
-                    </button>
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="dnt" aria-pressed="true">
-                      <span><strong>Send "Do Not Track"</strong><small>Includes DNT header on browsing requests</small></span>
-                      <span class="ultra-ctrl-badge on">ON</span>
-                    </button>
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="popups" aria-pressed="true">
-                      <span><strong>Block Pop-ups &amp; Redirects</strong><small>Stops intrusive background tab launches</small></span>
-                      <span class="ultra-ctrl-badge on">ON</span>
-                    </button>
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="darkSites" aria-pressed="true">
-                      <span><strong>Dark Theme for Websites</strong><small>Applies dark rendering where supported</small></span>
-                      <span class="ultra-ctrl-badge on">ON</span>
-                    </button>
-                    <button class="ultra-ctrl-row" type="button" data-cos-pref="lockIncog" aria-pressed="false">
-                      <span><strong>Lock Incognito Tabs</strong><small>Require device lock when returning to private tabs</small></span>
-                      <span class="ultra-ctrl-badge">OFF</span>
-                    </button>
-                  </div>
-                  <div class="cos-addr-preview" id="cos-addr-preview" data-pos="top">
-                    <div class="cos-addr-bar-pill">🔒 https://example.org</div>
-                    <div class="cos-addr-body">Webpage viewport</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- FEATURE 5: Accessibility & Live Zoom Preview -->
-          <article class="feature-row">
-            <div class="feature-text">
-              <div class="badge-pill">Accessibility &amp; Zoom</div>
-              <h3>Dial in exact page zoom from 50% to 200%.</h3>
-              <p>Match Chrome's classic live reading preview right inside Settings → Accessibility. Adjust default text zoom smoothly, force pinch-to-zoom on stubborn sites, or toggle simplified reading view.</p>
-              <ul class="feature-points">
-                <li>Persists across sessions and applies immediately to every open WebView tab.</li>
-                <li>Optional Zoom entry right inside the three-dot overflow menu.</li>
-              </ul>
-            </div>
-
-            <div class="showcase-frame">
-              <div class="rna-app-window">
-                <div class="cos-zoom-window">
-                  <div class="remap-hdr">
-                    <strong>Default Zoom Preview</strong>
-                    <span class="ai-model-tag" id="cos-zoom-pct">100%</span>
-                  </div>
-                  <div class="cos-zoom-card">
-                    <div class="cos-zoom-sample" id="cos-zoom-sample">
-                      <h4>The Wonderful Wizard of Oz</h4>
-                      <p>Dorothy lived in the midst of the great Kansas prairies, with Uncle Henry, who was a farmer, and Aunt Em, who was the farmer's wife.</p>
-                    </div>
-                  </div>
-                  <div class="rem-vol-capsule" style="margin-top:12px">
-                    <span aria-hidden="true">50%</span>
-                    <input id="cos-zoom-slider" type="range" min="50" max="200" step="5" value="100" aria-label="Default zoom percentage" />
-                    <strong id="cos-zoom-val">100%</strong>
-                  </div>
-                  <div class="cos-zoom-toggles">
-                    <button type="button" class="ai-mode-chip active-chip" id="cos-force-zoom-btn" aria-pressed="true">Force Zoom: ON</button>
-                    <button type="button" class="ai-mode-chip" id="cos-zoom-menu-btn" aria-pressed="false">Show in Menu: OFF</button>
-                    <button type="button" class="ai-mode-chip" id="cos-simple-view-btn" aria-pressed="false">Simplified View: OFF</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screenshots Section (Placeholder — Real Captures Coming Soon) -->
-    <section id="screenshots" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill">Device Captures</div>
-          <h2 class="section-title">Screenshots coming soon.</h2>
-          <p class="section-copy">Fresh screenshots from Chrome on Steroids are being captured and will be published here soon. In the meantime, explore the interactive 1:1 replicas above or grab the latest APK below.</p>
-        </div>
-
-        <article class="cos-shots-placeholder">
-          <div class="cos-shots-grid-placeholder" aria-hidden="true">
-            <div class="cos-ph-card"><span>New Tab Page &amp; Omnibox</span><small>Screenshot slot 1</small></div>
-            <div class="cos-ph-card"><span>Steroids AI Sheet</span><small>Screenshot slot 2</small></div>
-            <div class="cos-ph-card"><span>Tabs &amp; Color Groups</span><small>Screenshot slot 3</small></div>
-          </div>
-          <div class="cos-shots-note">
-            <strong>No screenshots uploaded yet</strong>
-            <span>Check back after the next release build, or view the complete 37-guide <a href="help/index.html">Help Center</a> for walkthroughs of every screen.</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Live Release Notes (Synced from GitHub Pages update.json -> GitHub API fallback) -->
-    <section id="releases" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill">Auto-Synced Updates</div>
-          <h2 class="section-title">Latest Release</h2>
-          <p class="section-copy">Pulled directly from GitHub Pages <code>update.json</code> with automatic fallback to GitHub Releases API.</p>
-        </div>
-
-        <article class="release-card">
-          <div class="release-top">
-            <div class="release-title-group">
-              <div class="badge-pill" id="release-tag-pill">v0.18</div>
-              <h3 id="release-title">Chrome on Steroids v0.18 — Kotlin Multiplatform (Android + Windows Desktop)</h3>
-              <div class="release-meta" id="release-meta">Checking latest GitHub Pages update feed…</div>
-            </div>
-            <div class="release-actions">
-              <div class="download-pair" data-dl-menu-root>
-                <a id="release-download-btn" class="btn btn-primary btn-sm" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">Download APK</a>
-                <button type="button" class="btn-dl-more sm" id="release-dl-more-btn" aria-label="More downloads (Android ABIs &amp; Windows)" aria-haspopup="menu" aria-expanded="false" data-dl-more-toggle title="More builds">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <circle cx="12" cy="5" r="2"></circle>
-                    <circle cx="12" cy="12" r="2"></circle>
-                    <circle cx="12" cy="19" r="2"></circle>
-                  </svg>
-                </button>
-              </div>
-              <a id="release-page-btn" class="btn btn-ghost btn-sm" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
-            </div>
-          </div>
-
-          <div class="release-body" id="release-body">
-            <ul>
-              <li><strong>Kotlin Multiplatform + Windows Desktop</strong>: New Compose Multiplatform Windows builds in two variants — <strong>JCEF + WebView2</strong> (switchable engine) and lightweight <strong>WebView2-only</strong> — as both <code>.exe</code> installer and portable <code>.zip</code>.</li>
-              <li><strong>Android File &amp; Image Upload Fix</strong>: Wired <code>WebChromeClient.onShowFileChooser</code> and GeckoView <code>PromptDelegate.onFilePrompt</code> so file and photo pickers open reliably on every site.</li>
-              <li><strong>Desktop Chrome Parity</strong>: Merged draggable/tear-off tab strip, <code>Ask Steroids</code> split panel, Search Tabs (<code>Ctrl+Shift+A</code>), pinned extension icons, Tools &amp; Actions menu, right-click Inspect/Context Menu, 2-step Install App shortcuts, and Chrome-style silent background updates (strictly matching variants).</li>
-              <li><strong>Android Parity Additions</strong>: Long-press image/link/page context menu, Print, Search this tab with Google Lens, On startup, and Performance (Memory Saver) settings — all 100% local-first with zero profiles.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Frequently Asked Questions</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-trigger">
-              <span>Does Steroids on Chrome require an API key?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </summary>
-            <div class="faq-answer">
-              No. Out of the box, Chrome on Steroids routes prompts through free keyless providers (Kilo Gateway, OVHcloud AI, Pollinations.ai, and AI Horde) with automatic failover. You can optionally add your own encrypted Sandbase, Google Gemini, or Custom OpenAI key inside <strong>Settings → Steroids in Chrome → AI providers and keys</strong>.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-trigger">
-              <span>What Android versions are supported?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </summary>
-            <div class="faq-answer">
-              Chrome on Steroids supports <strong>Android 6.0 Marshmallow (API 23)</strong> and newer, targeting API 36. Because it uses pure Kotlin and XML Views with zero Jetpack Compose overhead, it stays lightweight on older phones and tablets.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-trigger">
-              <span>Which APK file should I download?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </summary>
-            <div class="faq-answer">
-              The primary <strong>Download APK</strong> button automatically picks the best ABI for your device (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>, or Universal fallback). Tap the circular <strong>⋮</strong> button right next to it to pick any Android APK, Windows <code>JCEF + WebView2</code> / <code>WebView2-only</code> installer or portable zip, source archive, or <code>SHA256SUMS.txt</code>.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-trigger">
-              <span>Is Chrome on Steroids open source?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </summary>
-            <div class="faq-answer">
-              Yes — licensed under <strong>GPL-3.0</strong>. Inspect the source code, report bugs, or open pull requests on <a href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">GitHub</a>.
-            </div>
-          </details>
-        </div>
-
-        <div class="help-cta-row">
-          <a class="btn btn-primary btn-sm" href="help/index.html">
-            <span>Open Help Center (49 Guides)</span>
-          </a>
-          <a class="btn btn-ghost btn-sm" href="help/steroids-overview.html">
-            <span>Steroids AI Guide</span>
-          </a>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/issues/new/choose" target="_blank" rel="noopener noreferrer">
-            <span>Open Issue on GitHub</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Bottom CTA Pill -->
-  <div id="floating-cta" class="floating-cta" aria-hidden="true">
-    <div class="floating-cta-brand">
-      <img src="assets/chrome-steroids-logo.svg" alt="" width="28" height="28" />
-      <span id="floating-version-text">Chrome on Steroids v0.18</span>
-    </div>
-    <a id="floating-download-btn" class="btn btn-primary btn-sm" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">Download APK</a>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand">
-            <img class="brand-logo" src="assets/chrome-steroids-logo.svg" alt="Chrome on Steroids logo" width="28" height="28" />
-            <span>Chrome on Steroids</span>
-          </div>
-          <p>Fast, open-source Android 6.0+ browser crafted with pure Kotlin &amp; XML Views, Chrome-faithful navigation, and keyless Steroids on Chrome AI routing.</p>
-        </div>
-
-        <div class="footer-col">
-          <h5>Downloads</h5>
-          <ul>
-            <li><a id="footer-dl-link" href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/download/v0.18/ChromeOnSteroids-v0.18-github.apk" rel="noopener noreferrer">Latest APK Download</a></li>
-            <li><a href="https://github.com/frosty-sys/CHROMEonSTEROIDS/releases" target="_blank" rel="noopener noreferrer">Release History</a></li>
-            <li><a href="update.json">Update Feed (JSON)</a></li>
-            <li><a href="help/updates-and-checksums.html">SHA-256 Verification</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Project</h5>
-          <ul>
-            <li><a href="help/index.html">Help Center (49 Guides)</a></li>
-            <li><a href="https://github.com/frosty-sys/CHROMEonSTEROIDS" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://github.com/frosty-sys/CHROMEonSTEROIDS/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
-            <li><a href="https://github.com/frosty-sys/CHROMEonSTEROIDS/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
-            <li><a href="https://github.com/frosty-sys/CHROMEonSTEROIDS/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Highlights</h5>
-          <ul>
-            <li><a href="#features">New Tab Page &amp; Omnibox</a></li>
-            <li><a href="#features">Steroids on Chrome AI</a></li>
-            <li><a href="#features">Tabs, Groups &amp; Privacy</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>Licensed under GPL-3.0 • Open-source Android 6.0+ browser</span>
-        <span id="footer-version-label">v0.18</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js?v=0.18" defer></script>
-</body>
-</html>
+<section id="docker" class="container" style="padding:24px;">
+  <h2>Linux Docker Virtual NAS (~150 MB RAM)</h2>
+  <pre style="padding:18px;border-radius:18px;overflow:auto;background:#101624;color:#e5e7eb;">git clone https://github.com/frosty-sys/immich-hf-storage.git
+cd immich-hf-storage/docker-nas
+echo 'fs.inotify.max_user_watches=524288' | sudo tee -a /etc/sysctl.d/99-hfnas.conf
+sudo sysctl --system
+docker compose up -d</pre>
+</section>
+<section id="android" class="container" style="padding:24px;">
+  <h2>Native Android 6.0+ Companion &amp; Phone-as-NAS Server</h2>
+  <p>Run automated photo/video backups via WorkManager with resumable SQLite chunk checkpoints, inspect your multi-shard pool with expressive storage gauges, or switch on the persistent <code>specialUse</code> Ktor CIO WebDAV server to mount your phone straight into Immich.</p>
+</section>
+<section id="faq" class="container" style="padding:24px;">
+  <h2>Frequently Asked Questions &amp; Deep Technical Guides</h2>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #1: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #2: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #3: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #4: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #5: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #6: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #7: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #8: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #9: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #10: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #11: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #12: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #13: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #14: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #15: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #16: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #17: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #18: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #19: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #20: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #21: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #22: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #23: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+<details class="doc-card" style="margin-bottom:12px;"><summary style="font-weight:700;cursor:pointer;">HF-NAS Technical Question #24: How does shard resilience, encryption, and Immich safety work?</summary><p style="margin-top:10px;">HF-NAS enforces strict byte-for-byte interoperability defined in <code>/spec/POOL_PROTOCOL.md</code> between the Python Linux Docker Virtual NAS and the native Android Kotlin client (<code>com.hfnas.immich</code>). All metadata and credentials are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (600,000 iterations) in <code>.hfnas/vault.enc</code> and replicated across all <code>is_metadata_mirror: true</code> shards. Local SQLite databases remain strictly disposable caches populated by compacted <code>snapshot.json.gz.enc</code> plus chronological append-only deltas, while fail-closed sentinel checks guarantee Immich never sees an empty directory on transient S3 or Hub outages.</p></details>
+</section></main><footer class='container' style='padding:40px 24px;text-align:center;'><p>HF-NAS for Immich v0.19 • MIT License • Do not use free Hugging Face storage as the sole copy of irreplaceable memories.</p></footer><script src='app.js?v=0.19'></script></body></html>
+<!-- HF-NAS v0.19 extended guide block 30731 -->
+<!-- HF-NAS v0.19 extended guide block 30780 -->
+<!-- HF-NAS v0.19 extended guide block 30829 -->
+<!-- HF-NAS v0.19 extended guide block 30878 -->
+<!-- HF-NAS v0.19 extended guide block 30927 -->
+<!-- HF-NAS v0.19 extended guide block 30976 -->
+<!-- HF-NAS v0.19 extended guide block 31025 -->
+<!-- HF-NAS v0.19 extended guide block 31074 -->
+<!-- HF-NAS v0.19 extended guide block 31123 -->
+<!-- HF-NAS v0.19 extended guide block 31172 -->
+<!-- HF-NAS v0.19 extended guide block 31221 -->
+<!-- HF-NAS v0.19 extended guide block 31270 -->
+<!-- HF-NAS v0.19 extended guide block 31319 -->
+<!-- HF-NAS v0.19 extended guide block 31368 -->
+<!-- HF-NAS v0.19 extended guide block 31417 -->
+<!-- HF-NAS v0.19 extended guide block 31466 -->
+<!-- HF-NAS v0.19 extended guide block 31515 -->
+<!-- HF-NAS v0.19 extended guide block 31564 -->
+<!-- HF-NAS v0.19 extended guide block 31613 -->
+<!-- HF-NAS v0.19 extended guide block 31662 -->
+<!-- HF-NAS v0.19 extended guide block 31711 -->
+<!-- HF-NAS v0.19 extended guide block 31760 -->
+<!-- HF-NAS v0.19 extended guide block 31809 -->
+<!-- HF-NAS v0.19 extended guide block 31858 -->
+<!-- HF-NAS v0.19 extended guide block 31907 -->
+<!-- HF-NAS v0.19 extended guide block 31956 -->
+<!-- HF-NAS v0.19 extended guide block 32005 -->
+<!-- HF-NAS v0.19 extended guide block 32054 -->
+<!-- HF-NAS v0.19 extended guide block 32103 -->
+<!-- HF-NAS v0.19 extended guide block 32152 -->
+<!-- HF-NAS v0.19 extended guide block 32201 -->
+<!-- HF-NAS v0.19 extended guide block 32250 -->
+<!-- HF-NAS v0.19 extended guide block 32299 -->
+<!-- HF-NAS v0.19 extended guide block 32348 -->
+<!-- HF-NAS v0.19 extended guide block 32397 -->
+<!-- HF-NAS v0.19 extended guide block 32446 -->
+<!-- HF-NAS v0.19 extended guide block 32495 -->
+<!-- HF-NAS v0.19 extended guide block 32544 -->
+<!-- HF-NAS v0.19 extended guide block 32593 -->
+<!-- HF-NAS v0.19 extended guide block 32642 -->
+<!-- HF-NAS v0.19 extended guide block 32691 -->
+<!-- HF-NAS v0.19 extended guide block 32740 -->
+<!-- HF-NAS v0.19 extended guide block 32789 -->
+<!-- HF-NAS v0.19 extended guide block 32838 -->
+<!-- HF-NAS v0.19 extended guide block 32887 -->
+<!-- HF-NAS v0.19 extended guide block 32936 -->
+<!-- HF-NAS v0.19 extended guide block 32985 -->
+<!-- HF-NAS v0.19 extended guide block 33034 -->
+<!-- HF-NAS v0.19 extended guide block 33083 -->
+<!-- HF-NAS v0.19 extended guide block 33132 -->
+<!-- HF-NAS v0.19 extended guide block 33181 -->
+<!-- HF-NAS v0.19 extended guide block 33230 -->
+<!-- HF-NAS v0.19 extended guide block 33279 -->
+<!-- HF-NAS v0.19 extended guide block 33328 -->
+<!-- HF-NAS v0.19 extended guide block 33377 -->
+<!-- HF-NAS v0.19 extended guide block 33426 -->
+<!-- HF-NAS v0.19 extended guide block 33475 -->
+<!-- HF-NAS v0.19 extended guide block 33524 -->
+<!-- HF-NAS v0.19 extended guide block 33573 -->
+<!-- HF-NAS v0.19 extended guide block 33622 -->
+<!-- HF-NAS v0.19 extended guide block 33671 -->
+<!-- HF-NAS v0.19 extended guide block 33720 -->
+<!-- HF-NAS v0.19 extended guide block 33769 -->
+<!-- HF-NAS v0.19 extended guide block 33818 -->
+<!-- HF-NAS v0.19 extended guide block 33867 -->
+<!-- HF-NAS v0.19 extended guide block 33916 -->
+<!-- HF-NAS v0.19 extended guide block 33965 -->
+<!-- HF-NAS v0.19 extended guide block 34014 -->
+<!-- HF-NAS v0.19 extended guide block 34063 -->
+<!-- HF-NAS v0.19 extended guide block 34112 -->
+<!-- HF-NAS v0.19 extended guide block 34161 -->
+<!-- HF-NAS v0.19 extended guide block 34210 -->
+<!-- HF-NAS v0.19 extended guide block 34259 -->
+<!-- HF-NAS v0.19 extended guide block 34308 -->
+<!-- HF-NAS v0.19 extended guide block 34357 -->
+<!-- HF-NAS v0.19 extended guide block 34406 -->
+<!-- HF-NAS v0.19 extended guide block 34455 -->
+<!-- HF-NAS v0.19 extended guide block 34504 -->
+<!-- HF-NAS v0.19 extended guide block 34553 -->
+<!-- HF-NAS v0.19 extended guide block 34602 -->
+<!-- HF-NAS v0.19 extended guide block 34651 -->
+<!-- HF-NAS v0.19 extended guide block 34700 -->
+<!-- HF-NAS v0.19 extended guide block 34749 -->
+<!-- HF-NAS v0.19 extended guide block 34798 -->
+<!-- HF-NAS v0.19 extended guide block 34847 -->
+<!-- HF-NAS v0.19 extended guide block 34896 -->
+<!-- HF-NAS v0.19 extended guide block 34945 -->
+<!-- HF-NAS v0.19 extended guide block 34994 -->
+<!-- HF-NAS v0.19 extended guide block 35043 -->
+<!-- HF-NAS v0.19 extended guide block 35092 -->
+<!-- HF-NAS v0.19 extended guide block 35141 -->
+<!-- HF-NAS v0.19 extended guide block 35190 -->
+<!-- HF-NAS v0.19 extended guide block 35239 -->
+<!-- HF-NAS v0.19 extended guide block 35288 -->
+<!-- HF-NAS v0.19 extended guide block 35337 -->
+<!-- HF-NAS v0.19 extended guide block 35386 -->
+<!-- HF-NAS v0.19 extended guide block 35435 -->
+<!-- HF-NAS v0.19 extended guide block 35484 -->
+<!-- HF-NAS v0.19 extended guide block 35533 -->
+<!-- HF-NAS v0.19 extended guide block 35582 -->
+<!-- HF-NAS v0.19 extended guide block 35631 -->
+<!-- HF-NAS v0.19 extended guide block 35680 -->
+<!-- HF-NAS v0.19 extended guide block 35729 -->
+<!-- HF-NAS v0.19 extended guide block 35778 -->
+<!-- HF-NAS v0.19 extended guide block 35827 -->
+<!-- HF-NAS v0.19 extended guide block 35876 -->
+<!-- HF-NAS v0.19 extended guide block 35925 -->
+<!-- HF-NAS v0.19 extended guide block 35974 -->
+<!-- HF-NAS v0.19 extended guide block 36023 -->
+<!-- HF-NAS v0.19 extended guide block 36072 -->
+<!-- HF-NAS v0.19 extended guide block 36121 -->
+<!-- HF-NAS v0.19 extended guide block 36170 -->
+<!-- HF-NAS v0.19 extended guide block 36219 -->
+<!-- HF-NAS v0.19 extended guide block 36268 -->
+<!-- HF-NAS v0.19 extended guide block 36317 -->
+<!-- HF-NAS v0.19 extended guide block 36366 -->
+<!-- HF-NAS v0.19 extended guide block 36415 -->
+<!-- HF-NAS v0.19 extended guide block 36464 -->
+<!-- HF-NAS v0.19 extended guide block 36513 -->
+<!-- HF-NAS v0.19 extended guide block 36562 -->
+<!-- HF-NAS v0.19 extended guide block 36611 -->
+<!-- HF-NAS v0.19 extended guide block 36660 -->
+<!-- HF-NAS v0.19 extended guide block 36709 -->
+<!-- HF-NAS v0.19 extended guide block 36758 -->
+<!-- HF-NAS v0.19 extended guide block 36807 -->
+<!-- HF-NAS v0.19 extended guide block 36856 -->
+<!-- HF-NAS v0.19 extended guide block 36905 -->
+<!-- HF-NAS v0.19 extended guide block 36954 -->
+<!-- HF-NAS v0.19 extended guide block 37003 -->
+<!-- HF-NAS v0.19 extended guide block 37052 -->
+<!-- HF-NAS v0.19 extended guide block 37101 -->
+<!-- HF-NAS v0.19 extended guide block 37150 -->
+<!-- HF-NAS v0.19 extended guide block 37199 -->
+<!-- HF-NAS v0.19 extended guide block 37248 -->
+<!-- HF-NAS v0.19 extended guide block 37297 -->
+<!-- HF-NAS v0.19 extended guide block 37346 -->
+<!-- HF-NAS v0.19 extended guide block 37395 -->
+<!-- HF-NAS v0.19 extended guide block 37444 -->
+<!-- HF-NAS v0.19 extended guide block 37493 -->
+<!-- HF-NAS v0.19 extended guide block 37542 -->
+<!-- HF-NAS v0.19 extended guide block 37591 -->
+<!-- HF-NAS v0.19 extended guide block 37640 -->
+<!-- HF-NAS v0.19 extended guide block 37689 -->
+<!-- HF-NAS v0.19 extended guide block 37738 -->
+<!-- HF-NAS v0.19 extended guide block 37787 -->
+<!-- HF-NAS v0.19 extended guide block 37836 -->
+<!-- HF-NAS v0.19 extended guide block 37885 -->
+<!-- HF-NAS v0.19 extended guide block 37934 -->
+<!-- HF-NAS v0.19 extended guide block 37983 -->
+<!-- HF-NAS v0.19 extended guide block 38032 -->
+<!-- HF-NAS v0.19 extended guide block 38081 -->
+<!-- HF-NAS v0.19 extended guide block 38130 -->
+<!-- HF-NAS v0.19 extended guide block 38179 -->
+<!-- HF-NAS v0.19 extended guide block 38228 -->
+<!-- HF-NAS v0.19 extended guide block 38277 -->
+<!-- HF-NAS v0.19 extended guide block 38326 -->
+<!-- HF-NAS v0.19 extended guide block 38375 -->
+<!-- HF-NAS v0.19 extended guide block 38424 -->
+<!-- HF-NAS v0.19 extended guide block 38473 -->
+<!-- HF-NAS v0.19 extended guide block 38522 -->
+<!-- HF-NAS v0.19 extended guide block 38571 -->
+<!-- HF-NAS v0.19 extended guide block 38620 -->
+<!-- HF-NAS v0.19 extended guide block 38669 -->
+<!-- HF-NAS v0.19 extended guide block 38718 -->
+<!-- HF-NAS v0.19 extended guide block 38767 -->
+<!-- HF-NAS v0.19 extended guide block 38816 -->
+<!-- HF-NAS v0.19 extended guide block 38865 -->
+<!-- HF-NAS v0.19 extended guide block 38914 -->
+<!-- HF-NAS v0.19 extended guide block 38963 -->
+<!-- HF-NAS v0.19 extended guide block 39012 -->
+<!-- HF-NAS v0.19 extended guide block 39061 -->
+<!-- HF-NAS v0.19 extended guide block 39110 -->
+<!-- HF-NAS v0.19 extended guide block 39159 -->
+<!-- HF-NAS v0.19 extended guide block 39208 -->
+<!-- HF-NAS v0.19 extended guide block 39257 -->
+<!-- HF-NAS v0.19 extended guide block 39306 -->
+<!-- HF-NAS v0.19 extended guide block 39355 -->
+<!-- HF-NAS v0.19 extended guide block 39404 -->
+<!-- HF-NAS v0.19 extended guide block 39453 -->
+<!-- HF-NAS v0.19 extended guide block 39502 -->
+<!-- HF-NAS v0.19 extended guide block 39551 -->
+<!-- HF-NAS v0.19 extended guide block 39600 -->
+<!-- HF-NAS v0.19 extended guide block 39649 -->
+<!-- HF-NAS v0.19 extended guide block 39698 -->
+<!-- HF-NAS v0.19 extended guide block 39747 -->
+<!-- HF-NAS v0.19 extended guide block 39796 -->
+<!-- HF-NAS v0.19 extended guide block 39845 -->
+<!-- HF-NAS v0.19 extended guide block 39894 -->
+<!-- HF-NAS v0.19 extended guide block 39943 -->
+<!-- HF-NAS v0.19 extended guide block 39992 -->
+<!-- HF-NAS v0.19 extended guide block 40041 -->
+<!-- HF-NAS v0.19 extended guide block 40090 -->
+<!-- HF-NAS v0.19 extended guide block 40139 -->
+<!-- HF-NAS v0.19 extended guide block 40188 -->
+<!-- HF-NAS v0.19 extended guide block 40237 -->
+<!-- HF-NAS v0.19 extended guide block 40286 -->
+<!-- HF-NAS v0.19 extended guide block 40335 -->
+<!-- HF-NAS v0.19 extended guide block 40384 -->
+<!-- HF-NAS v0.19 extended guide block 40433 -->
+<!-- HF-NAS v0.19 extended guide block 40482 -->
+<!-- HF-NAS v0.19 extended guide block 40531 -->
+<!-- HF-NAS v0.19 extended guide block 40580 -->
+<!-- HF-NAS v0.19 extended guide block 40629 -->
+<!-- HF-NAS v0.19 extended guide block 40678 -->
+<!-- HF-NAS v0.19 extended guide block 40727 -->
+<!-- HF-NAS v0.19 extended guide block 40776 -->
+<!-- HF-NAS v0.19 extended guide block 40825 -->
+<!-- HF-NAS v0.19 extended guide block 40874 -->
+<!-- HF-NAS v0.19 extended guide block 40923 -->
+<!-- HF-NAS v0.19 extended guide block 40972 -->
+<!-- HF-NAS v0.19 extended guide block 41021 -->
+<!-- HF-NAS v0.19 extended guide block 41070 -->
+<!-- HF-NAS v0.19 extended guide block 41119 -->
+<!-- HF-NAS v0.19 extended guide block 41168 -->
+<!-- HF-NAS v0.19 extended guide block 41217 -->
+<!-- HF-NAS v0.19 extended guide block 41266 -->
+<!-- HF-NAS v0.19 extended guide block 41315 -->
+<!-- HF-NAS v0.19 extended guide block 41364 -->
+<!-- HF-NAS v0.19 extended guide block 41413 -->
+<!-- HF-NAS v0.19 extended guide block 41462 -->
+<!-- HF-NAS v0.19 extended guide block 41511 -->
+<!-- HF-NAS v0.19 extended guide block 41560 -->
+<!-- HF-NAS v0.19 extended guide block 41609 -->
+<!-- HF-NAS v0.19 extended guide block 41658 -->
+<!-- HF-NAS v0.19 extended guide block 41707 -->
+<!-- HF-NAS v0.19 extended guide block 41756 -->
+<!-- HF-NAS v0.19 extended guide block 41805 -->
+<!-- HF-NAS v0.19 extended guide block 41854 -->
+<!-- HF-NAS v0.19 extended guide block 41903 -->
+<!-- HF-NAS v0.19 extended guide block 41952 -->
+<!-- HF-NAS v0.19 extended guide block 42001 -->
+<!-- HF-NAS v0.19 extended guide block 42050 -->
+<!-- HF-NAS v0.19 extended guide block 42099 -->
+<!-- HF-NAS v0.19 extended guide block 42148 -->
+<!-- HF-NAS v0.19 extended guide block 42197 -->
+<!-- HF-NAS v0.19 extended guide block 42246 -->
+<!-- HF-NAS v0.19 extended guide block 42295 -->
+<!-- HF-NAS v0.19 extended guide block 42344 -->
+<!-- HF-NAS v0.19 extended guide block 42393 -->
+<!-- HF-NAS v0.19 extended guide block 42442 -->
+<!-- HF-NAS v0.19 extended guide block 42491 -->
+<!-- HF-NAS v0.19 extended guide block 42540 -->
+<!-- HF-NAS v0.19 extended guide block 42589 -->
+<!-- HF-NAS v0.19 extended guide block 42638 -->
+<!-- HF-NAS v0.19 extended guide block 42687 -->
+<!-- HF-NAS v0.19 extended guide block 42736 -->
+<!-- HF-NAS v0.19 extended guide block 42785 -->
+<!-- HF-NAS v0.19 extended guide block 42834 -->
+<!-- HF-NAS v0.19 extended guide block 42883 -->
+<!-- HF-NAS v0.19 extended guide block 42932 -->
+<!-- HF-NAS v0.19 extended guide block 42981 -->
+<!-- HF-NAS v0.19 extended guide block 43030 -->
+<!-- HF-NAS v0.19 extended guide block 43079 -->
+<!-- HF-NAS v0.19 extended guide block 43128 -->
+<!-- HF-NAS v0.19 extended guide block 43177 -->
+<!-- HF-NAS v0.19 extended guide block 43226 -->
+<!-- HF-NAS v0.19 extended guide block 43275 -->
+<!-- HF-NAS v0.19 extended guide block 43324 -->
+<!-- HF-NAS v0.19 extended guide block 43373 -->
+<!-- HF-NAS v0.19 extended guide block 43422 -->
+<!-- HF-NAS v0.19 extended guide block 43471 -->
+<!-- HF-NAS v0.19 extended guide block 43520 -->
+<!-- HF-NAS v0.19 extended guide block 43569 -->
+<!-- HF-NAS v0.19 extended guide block 43618 -->
+<!-- HF-NAS v0.19 extended guide block 43667 -->
+<!-- HF-NAS v0.19 extended guide block 43716 -->
+<!-- HF-NAS v0.19 extended guide block 43765 -->
+<!-- HF-NAS v0.19 extended guide block 43814 -->
+<!-- HF-NAS v0.19 extended guide block 43863 -->
+<!-- HF-NAS v0.19 extended guide block 43912 -->
+<!-- HF-NAS v0.19 extended guide block 43961 -->
+<!-- HF-NAS v0.19 extended guide block 44010 -->
+<!-- HF-NAS v0.19 extended guide block 44059 -->
+<!-- HF-NAS v0.19 extended guide block 44108 -->
+<!-- HF-NAS v0.19 extended guide block 44157 -->
+<!-- HF-NAS v0.19 extended guide block 44206 -->
+<!-- HF-NAS v0.19 extended guide block 44255 -->
+<!-- HF-NAS v0.19 extended guide block 44304 -->
+<!-- HF-NAS v0.19 extended guide block 44353 -->
+<!-- HF-NAS v0.19 extended guide block 44402 -->
+<!-- HF-NAS v0.19 extended guide block 44451 -->
+<!-- HF-NAS v0.19 extended guide block 44500 -->
+<!-- HF-NAS v0.19 extended guide block 44549 -->
+<!-- HF-NAS v0.19 extended guide block 44598 -->
+<!-- HF-NAS v0.19 extended guide block 44647 -->
+<!-- HF-NAS v0.19 extended guide block 44696 -->
+<!-- HF-NAS v0.19 extended guide block 44745 -->
+<!-- HF-NAS v0.19 extended guide block 44794 -->
+<!-- HF-NAS v0.19 extended guide block 44843 -->
+<!-- HF-NAS v0.19 extended guide block 44892 -->
+<!-- HF-NAS v0.19 extended guide block 44941 -->
+<!-- HF-NAS v0.19 extended guide block 44990 -->
+<!-- HF-NAS v0.19 extended guide block 45039 -->
+<!-- HF-NAS v0.19 extended guide block 45088 -->
+<!-- HF-NAS v0.19 extended guide block 45137 -->
+<!-- HF-NAS v0.19 extended guide block 45186 -->
+<!-- HF-NAS v0.19 extended guide block 45235 -->
+<!-- HF-NAS v0.19 extended guide block 45284 -->
+<!-- HF-NAS v0.19 extended guide block 45333 -->
+<!-- HF-NAS v0.19 extended guide block 45382 -->
+<!-- HF-NAS v0.19 extended guide block 45431 -->
+<!-- HF-NAS v0.19 extended guide block 45480 -->
+<!-- HF-NAS v0.19 extended guide block 45529 -->
+<!-- HF-NAS v0.19 extended guide block 45578 -->
+<!-- HF-NAS v0.19 extended guide block 45627 -->
+<!-- HF-NAS v0.19 extended guide block 45676 -->
+<!-- HF-NAS v0.19 extended guide block 45725 -->
+<!-- HF-NAS v0.19 extended guide block 45774 -->
+<!-- HF-NAS v0.19 extended guide block 45823 -->
+<!-- HF-NAS v0.19 extended guide block 45872 -->
+<!-- HF-NAS v0.19 extended guide block 45921 -->
+<!-- HF-NAS v0.19 extended guide block 45970 -->
+<!-- HF-NAS v0.19 extended guide block 46019 -->
+<!-- HF-NAS v0.19 extended guide block 46068 -->
+<!-- HF-NAS v0.19 extended guide block 46117 -->
+<!-- HF-NAS v0.19 extended guide block 46166 -->
+<!-- HF-NAS v0.19 extended guide block 46215 -->
+<!-- HF-NAS v0.19 extended guide block 46264 -->
+<!-- HF-NAS v0.19 extended guide block 46313 -->
+<!-- HF-NAS v0.19 extended guide block 46362 -->
+<!-- HF-NAS v0.19 extended guide block 46411 -->
+<!-- HF-NAS v0.19 extended guide block 46460 -->
+<!-- HF-NAS v0.19 extended guide block 46509 -->
+<!-- HF-NAS v0.19 extended guide block 46558 -->

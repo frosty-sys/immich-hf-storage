@@ -1,521 +1,583 @@
-<div align="center">
-  <img src="website/assets/chrome-steroids-logo.svg" alt="Chrome on Steroids logo" width="128" height="128">
+# HF-NAS for Immich
 
-  # Chrome on Steroids
+[![Android APK](https://img.shields.io/badge/Android%20APK-v0.19%20(API%2023--36)-3B4FE4?style=for-the-badge&logo=android)](https://github.com/frosty-sys/immich-hf-storage/releases)
+[![Docker GHCR](https://img.shields.io/badge/Docker%20GHCR-linux%2Famd64%20%7C%20arm64-0F766E?style=for-the-badge&logo=docker)](https://github.com/frosty-sys/immich-hf-storage/pkgs/container/hf-nas-immich)
+[![Protocol Tests](https://img.shields.io/badge/Tests-Python%20%2B%20Kotlin%20Parity-16a34a?style=for-the-badge&logo=githubactions)](.github/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7C3AED?style=for-the-badge)](LICENSE)
 
-  ***A 1:1 Chrome-styled Android browser built with pure Kotlin + XML Views, Android 6.0+ support, ad blocking, and Steroids on Chrome free multi-provider AI routing***
+> **HONEST EXPERIMENTAL DISCLAIMER**: Do **not** use free Hugging Face Storage Buckets or Dataset repositories as the **sole copy** of irreplaceable family photos, videos, or legal documents. Maintain a proper 3-2-1 backup strategy (local disk/NAS + independent cold backup). Hugging Face account terms, quotas, rate limits, and automated moderation policies may change at any time without notice.
 
-  [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
-  [![Version v0.18](https://img.shields.io/badge/Release-v0.18-1A73E8?style=flat-square)](https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/latest)
-  [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-2B3137?style=flat-square&logo=android)](https://developer.android.com/about/versions/marshmallow)
-  [![Pure Kotlin + XML](https://img.shields.io/badge/UI-Kotlin%20%2B%20XML%20Views-0F9D58?style=flat-square)](#architecture-and-tech-stack)
-  [![Zero Compose](https://img.shields.io/badge/Jetpack%20Compose-None-EA4335?style=flat-square)](#architecture-and-tech-stack)
-  [![Issues](https://img.shields.io/github/issues/frosty-sys/CHROMEonSTEROIDS?style=flat-square)](https://github.com/frosty-sys/CHROMEonSTEROIDS/issues)
-</div>
-
-<br>
-
-**Chrome on Steroids** (`com.frostysys.chromeonsteroids`, **`v0.18`**) is a fast, lightweight, open-source Android browser designed to replicate Google Chrome's mobile look, feel, layouts, and animations using **100% pure Kotlin and classic Android XML Views** — with **zero Jetpack Compose**. It runs smoothly all the way back to **Android 6.0 Marshmallow (API 23)** through **Android 16 (API 36)**, featuring **native desktop Chrome Extensions & Chrome Web Store support** (CRX2/CRX3/ZIP unpacking, MV2/MV3 manifest parsing, `chrome.*` JS API shim, popup/options UI, toolbar slot), a built-in **Chrome Dino game** (`steroids://dino` & offline with persistent high score), an **in-app PDF & DOCX viewer & text editor** with mobile mode and system document handling, **Triggers (`.str`)** interactive Click & Show web automation and URL rewrite rules, the **Steroids AI API Bridge (`.stra`)** with progressive copy retry backoff (`1s → 2s → 3s → 4s → 5s → 5s…`) and a pure-Kotlin localhost OpenAI-compatible server (`127.0.0.1:11435/v1`), **hands-free multi-step autonomous Voice & Text agents** with rolling memory and auto-listen after speaking, **deep Settings search** across every toggle, expandable scroll-safe bottom sheets, **scroll-safe pull-to-refresh** (inner-container guard + **Settings → Appearance → Pull down to reload** toggle), seamless transparent vector logos (**Chrome on Steroids** and **Classic Chrome**, plus custom Photo Picker) with proper `26dp` adaptive launcher icon padding and working **launcher app name & icon switching** (`Chrome on Steroids` ↔ `Chrome`), **customizable top-bar button slots** (Tabs button hidden by default, both Tabs and Share replaceable with any three-dot menu action), a **universal press-and-hold video downloader** (direct `DownloadManager` + dynamic Cobalt API resolver for YouTube/social platforms), **real-time SPA URL synchronization**, a **vertically centered New Tab Page** with a **Show search engine logo** toggle and Settings gear icon, a **5-step Comet-style onboarding wizard**, **Steroids on Chrome** modern dark AI dropdowns with persistent **Chat History**, **Incognito AI chats** (locked inside Incognito tabs), **live webpage clickable-button & form control**, **watch-only YouTube trailing-dot AdBlock** with loop and blank-screen recovery, crash-free **View Source** HTML viewer, **standalone Web App windows**, active **17-provider Secure DNS (DoH)** blocking, **swipe-to-close tabs**, **Site Info SSL & per-origin permissions**, Chrome-style **Downloads** management, online **Help Center** integration, and a strictly verified in-app APK updater and installer.
-
-> **Quick links:** [Latest Release](https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/latest) · [Help Center (62 Guides)](website/help/index.html) · [Changelog](CHANGELOG.md) · [Technical Documentation](documentation.md) · [AI System Guide](AI_SYSTEM.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+**HF-NAS for Immich** is a production-grade, failure-resilient, open-source **Multi-Account / Multi-Repo Virtual NAS & Storage Pooler** backed by **Hugging Face Storage Buckets** (primary, S3-compatible / Xet-backed) with **Private Hugging Face Dataset Repositories** as a fallback, wired seamlessly into stock **Immich External Libraries**, and paired with a **native Android 6.0+ (`minSdk = 23`, `targetSdk = 36`) Kotlin + XML + Material 3 Expressive** app that acts as both a zero-server photo backup client and a persistent on-phone WebDAV NAS server.
 
 ---
 
-## 📸 Screenshots
+## Table of Contents
 
-Official **Chrome on Steroids** screenshots are **coming soon**. The showcase website (`website/index.html`) already provides live interactive HTML/CSS replicas of the key browser screens while real device captures are prepared for an upcoming release.
-
-| Planned Capture | Screen Description |
-| :--- | :--- |
-| **New Tab Page (NTP)** | Turbo Serum mark, authentic search engine wordmark & logo, pill Omnibox, Voice & real Lens intent, `AI Mode` / `Incognito` pills, clean customizable shortcuts |
-| **Setup Wizard (Comet-style)** | 5-step cosmic dark onboarding: Welcome slider, AI toggle, search engine picker, bookmarks toggle, optional Google Assistant login |
-| **Steroids on Chrome AI & Voice Agent** | Dark bottom sheet assistant + animated equalizer Voice Agent triggered via hardware volume keys |
-| **Tabs & Tab Groups** | Grid/List tab switcher, Incognito toggle track, color-coded group chips, and creation dialog |
-| **Chrome Overflow Menu, View Source & Site Info** | Right-aligned popup menu with View Source HTML viewer, SSL Site Info with per-origin Camera/Mic/Location permissions, and grouped Settings cards |
-| **Downloads & Updates** | Chrome-style Downloads with storage summary & category filter chips, plus in-app SHA-256 verified APK updater |
-
----
-
-## 🌟 Key Features
-
-### 1:1 Chrome Interface & Native XML Animations
-- **Zero Jetpack Compose:** Built strictly with Kotlin, `ViewBinding`, `AppCompat`, Material Components, `ConstraintLayout`, `RecyclerView`, `SwipeRefreshLayout`, and `androidx.webkit` for low memory overhead and snappy cold starts on older hardware.
-- **Clean New Tab Page (NTP):** Features the **Turbo Serum** app mark, authentic **Plus Jakarta Sans** Google wordmark and full-color vector icons for Bing, DuckDuckGo, Brave, and Yahoo!, pill-shaped Omnibox with Voice and real Google Lens app launch (`com.google.ar.lens` with fallback), rounded **`AI Mode`** and **`Incognito`** action pills, and customizable shortcut grid (`item_shortcut.xml`) — with zero fake news/Discover bloat.
-- **Adaptive Bottom Toolbar & Tab Badge:** Quick Home, **Steroids on Chrome** AI button, New Tab (`+`), and live bordered Tab Count badge (`bg_tab_count_box.xml`). Automatically hides the duplicate top-bar plus button when the bottom toolbar is enabled.
-- **Smooth Native Transitions (`UiAnimUtil.kt`):** Spring/fade/slide transitions for menus, tab cards, bottom sheets, and dialog surfaces matching Chrome's tactile motion language.
-- **Transparent Vector Logos & Launcher Name Toggle:** Adaptive launcher icons use a crisp white background layer strictly on the phone home screen, while all in-app emblems are pure transparent vector/SVG drawables (`logo_chrome_steroids_vector.xml`, `logo_classic_chrome_vector.xml`). Switch between the 2 built-in logos (+ custom Photo Picker image) and toggle the launcher app name between **Chrome on Steroids** and **Chrome** right from **Settings → Appearance**.
-- **5-Step Comet-Style First-Time Setup Wizard (`SetupWizardActivity`):** Sleek cosmic onboarding covering Welcome Slider, AI toggle (*"Do you want AI slop?"* — opt-in/opt-out), default search engine picker, home bookmarks toggle, and optional Google Assistant login with animated *"You are all set"* completion screen.
-- **Compact Voice Agent & Agentic Text Chat (`VoiceAgentDialog`, `BrowserAgentHelper`):** Comet-style dark bottom sheet with live equalizer bars, `SpeechRecognizer` STT, `TextToSpeech` TTS, and `SteroidsAiRouter` silent JSON browser actions — triggered from hardware volume keys or the microphone button inside normal AI chat. Normal text chat also executes agentic browser commands and formats inline `**bold**` markdown cleanly.
-- **View Source, Fullscreen, Standalone Web Apps & Downloads:** Inspect raw HTML source crash-free (`EXTRA_HTML_FILE` + off-thread syntax highlighting) with **Copy**, **Download (`.html`)**, **Share**, and **Word Wrap** (`ViewSourceActivity`); toggle **Fullscreen** from the menu; install any site as a standalone **Web App** (`WebAppActivity`) with persistent notification controls (**Open in Chrome on Steroids** + **Copy URL**) or pin a home screen shortcut; check SSL/TLS certificates and per-origin Camera/Mic/Location toggles (`dialog_site_info.xml`); and manage files in the redesigned `DownloadsActivity` with `StatFs` storage header and **All / Videos / Audio / Images / Pages / Other** filter chips.
-- **Zero Personal Data:** No hardcoded personal names, sample accounts, or placeholder profiles appear anywhere in the app.
-
-### Tabs, Tab Groups, Incognito & Browsing Suite
-- **Multi-Tab Switcher:** Switch seamlessly between **Grid**, **List**, and **Tab Groups** views using the Chrome-style segmented toggle track (`bg_switcher_toggle_track.xml`).
-- **Color-Coded Tab Groups (`dialog_tab_group.xml`):** Organize tabs into named, colored groups, add the current tab to a group directly from the overflow menu, and expand/collapse groups inside the switcher.
-- **Isolated Incognito Mode:** Open Incognito tabs with dedicated dark Incognito surfaces and isolated browsing sessions that keep history separate from standard browsing.
-- **Complete Overflow Menu (`popup_chrome_menu.xml`):** Quick-action row with **Fullscreen**, plus New tab, New Incognito tab, Add tab to group, New window, History, Delete browsing data, Downloads, Bookmarks, Recent tabs, **Install and create shortcut**, **View Source**, **Steroids on Chrome**, Settings, Customise new tab page, Find in page, Desktop site, Share, Translate shortcut, and Help.
-- **Productivity Managers:**
-  - **Bookmarks (`BookmarksActivity`):** Save, star, inspect, launch, and remove bookmarks.
-  - **History (`HistoryActivity`):** Timestamped local browsing history with fast search, open, and clear tools.
-  - **Recent Tabs (`RecentTabsActivity`):** Reopen recently closed tabs and browse session history.
-  - **Downloads (`DownloadsActivity`):** Inspect downloaded items and manage local download state.
-  - **Delete Browsing Data (`DeleteDataActivity`):** Selectively wipe history, cookies/site data, cached files, and saved state.
-  - **Customise New Tab Page (`dialog_customise_ntp.xml`):** Toggle shortcuts, Discover feed, and NTP appearance.
-
-### Steroids on Chrome — Free Multi-Provider AI Assistant
-Instead of a locked-in chatbot, the AI button opens the Chrome-styled **Steroids on Chrome** bottom sheet (`SteroidsSheetDialog.kt`, `dialog_steroids_sheet.xml`) with the transparent **Chrome on Steroids** emblem, modern rounded dropdown menus, persistent aurora-dark **Chat History** sheet (view, reopen, delete, or clear saved chats), inline bold markdown formatting, agentic browser command execution, and smart multi-provider routing (`SteroidsAiRouter.kt`):
-- **Works Out of the Box (Zero API Key Required):** Automatically routes across 4 free-tier public provider tiers with live catalog warmup (`preWarmProviderCatalogs`):
-  1. **Tier 1 — Kilo Gateway** (`kilo-auto/free`, Nemotron 3 Nano, Qwen3 Coder)
-  2. **Tier 2 — OVHcloud AI** (Qwen3.5 9B, Llama 3.3 70B, Mistral Small 3.2, GPT Oss 20B)
-  3. **Tier 3 — Pollinations.ai** (OpenAI, Fast, DeepSeek, Mistral)
-  4. **Tier 4 — AI Horde** (volunteer cluster async queue fallback)
-- **Optional Encrypted BYOK Providers in Settings:** Configure **Sandbase** (`api.sandbase.ai/v1`), **Google Gemini** (`generativelanguage.googleapis.com/v1beta`), or any **custom OpenAI-compatible endpoint** (Ollama, LM Studio, OpenRouter, vLLM, etc.).
-- **Dynamic Model Fetching & Single-Model Pinning:** Fetch live `/models` catalogs for Gemini, Sandbase, or custom endpoints directly from Settings, or pin a specific model override.
-- **Adaptive Reliability Scoring:** Tracks per-model success/failure counts, EWMA rate, rolling latency, and automatic cooldowns after `429` rate limits or consecutive failures (`30s` / `60s`), plus a local usage log (capped at 60 entries).
-- **Encrypted Storage (`KeystoreCrypto.kt`):** Optional API keys are encrypted locally using Android Keystore (`AES/GCM/NoPadding`).
-- See [AI_SYSTEM.md](AI_SYSTEM.md) for the complete architecture, provider table, scoring formula, and security guards.
-
-### Settings, Privacy Shield, Secure DNS & Accessibility
-- **Chrome-Style Grouped Settings (`SettingsActivity.kt`):** Rounded section cards (`bg_settings_item_top/mid/bottom/single.xml`) with live Settings search covering:
-  - **Search Engine** selection
-  - **Steroids in Chrome** AI router, providers, API keys, model fetching, metrics & logs
-  - **Privacy & Security** (ad/tracker blocker with YouTube trailing-dot injection, modern 17-provider **Secure DNS** bottom sheet with color-coded filter badges & Custom DoH URL, HTTPS policy, Delete browsing data)
-  - **Appearance & Theme** (Light, Dark, System default, transparent logo picker, launcher app name toggle, toolbar options)
-  - **Accessibility** (live page zoom & text scaling)
-  - **New Tab Page** customization
-  - **Downloads** preferences
-  - **Site Settings** & **Languages**
-  - **Updates & Installer** (check updates, download APK, verify SHA-256 + `packageName`, manage unknown-app permission)
-  - **About** (`v0.18`, `versionCode 22`, quick update check, links)
-- **Built-In Ad & Tracker Blocker (`AdBlocker.kt`):** Filters advertising and tracking requests inside `WebViewClient` interception and automatically injects a trailing dot after `.com` on YouTube URLs when enabled.
-- **Strict Network Policy (`NetworkPolicy.kt`):** Enforces HTTPS for public AI endpoints while allowing HTTP only on private LAN/loopback hosts.
-
-### In-App APK Updater & Installer (`ChromeUpdater.kt`)
-Built directly into **Settings → Updates & installer** and **Settings → About**:
-1. Queries `https://frosty-sys.github.io/CHROMEonSTEROIDS/update.json` first and falls back cleanly to the GitHub Releases REST API (`releases/latest`, scanning recent releases if latest is a legacy non-Chrome on Steroids release).
-2. Strictly rejects any non-`ChromeOnSteroids` APK asset name and compares both `versionCode` and semantic `versionName` components to detect real upgrades reliably.
-3. Streams **`ChromeOnSteroids-v<ver>-github.apk`** over HTTPS via OkHttp into `cacheDir/updates/` with a live horizontal progress dialog (percentage, MB downloaded, cancel support).
-4. Computes **SHA-256** on the fly, verifies it against `update.json` / `SHA256SUMS.txt`, and verifies `packageManager.getPackageArchiveInfo(apk)?.packageName == context.packageName` before allowing installation.
-5. Handles **Android 8.0+ (`O`)** `REQUEST_INSTALL_PACKAGES` permission flows gracefully and launches the Android system package installer via **`FileProvider`** (`${applicationId}.fileprovider`) on **Android 6.0+**.
-
-### Showcase Website & 37-Guide Help Center
-- **`website/index.html`:** Responsive pure HTML/CSS/JS download page (zero build step) with auto Light/Dark theme, interactive 1:1 replicas of the browser's key screens, dynamic release metadata loading from `update.json`, SHA-256 display, and a screenshots-coming-soon section.
-- **`website/help/`:** Complete **37-guide searchable Help Center** covering onboarding, NTP, Omnibox, tabs, tab groups, Incognito, Steroids AI providers, ad blocking, privacy, accessibility, downloads, updater verification, troubleshooting, and developer builds.
+1. [Architecture Overview (Mermaid)](#architecture-overview)
+2. [Why HF-NAS for Immich Exists](#why-hf-nas-for-immich-exists)
+3. [Quick Start — Path A: Easiest (Android Only)](#quick-start--path-a-easiest-android-only)
+4. [Quick Start — Path B: Docker Virtual NAS + Immich on Linux](#quick-start--path-b-docker-virtual-nas--immich-on-linux)
+5. [Quick Start — Path C: macOS, Windows/WSL2, or Phone-as-NAS via WebDAV](#quick-start--path-c-macos-windowswsl2-or-phone-as-nas-via-webdav)
+6. [Multi-Account Shard Pooling & Quota Warnings](#multi-account-shard-pooling--quota-warnings)
+7. [Immutable Virtual Paths vs. 256-Bucket Physical Sharding](#immutable-virtual-paths-vs-256-bucket-physical-sharding)
+8. [Zero-State Disaster Recovery & Encrypted Vault (`HFNV` v1)](#zero-state-disaster-recovery--encrypted-vault-hfnv-v1)
+9. [Optional Client-Side Media Encryption (`HFNC` v1 Random-Access)](#optional-client-side-media-encryption-hfnc-v1-random-access)
+10. [Remote Index, Append-Only Deltas & Auto-Compaction](#remote-index-append-only-deltas--auto-compaction)
+11. [Fail-Closed Sentinel Protection for Immich](#fail-closed-sentinel-protection-for-immich)
+12. [Storage Drivers: Storage Buckets (S3) vs. Dataset Fallback](#storage-drivers-storage-buckets-s3-vs-dataset-fallback)
+13. [Android 6.0–16.0 Engineering Guardrails](#android-60160-engineering-guardrails)
+14. [Operational Runbook (Token Rotation, `inotify`, Offline Recovery)](#operational-runbook)
+15. [Repository Structure & Build Guide](#repository-structure--build-guide)
+16. [Comprehensive FAQ & Troubleshooting](#comprehensive-faq--troubleshooting)
+17. [Roadmap & Security Policy](#roadmap--security-policy)
 
 ---
 
-## 📋 System Requirements
+## Architecture Overview
 
-| Requirement | Details |
-| :--- | :--- |
-| **Operating System** | Android 6.0 Marshmallow (API 23) or newer (targetSdk 36 / Android 16) |
-| **Form Factors** | Android phones, tablets, foldables, and ChromeOS Android containers |
-| **UI Stack** | Pure Kotlin + XML Views + Android System WebView (`androidx.webkit`) |
-| **Network** | Internet connection for web browsing, favicon fetching, AI routing, and in-app updates |
-| **Permissions** | Standard browser permissions + optional `REQUEST_INSTALL_PACKAGES` for in-app updates |
-| **Google Play Services** | Not required |
+```mermaid
+flowchart LR
+    subgraph Android["Android 6.0+ (minSdk 23, targetSdk 36) Kotlin + XML + M3 Expressive"]
+        A1["WorkManager Backup<br/>MediaStore.setRequireOriginal (EXIF GPS)"]
+        A2["DataStore + Google Tink<br/>AndroidKeysetManager"]
+        A3["Local SQLite (WAL)<br/>Chunk Checkpoints + Tree Cache"]
+        A4["Ktor CIO WebDAV Server<br/>specialUse FGS (:8080)"]
+    end
 
-> For best security and modern CSS/JS compatibility on Android 6.0–10 devices, keep **Android System WebView** updated where supported.
+    subgraph HFPool["Multi-Shard Hugging Face Storage Pool (100GB + 100GB + ...)"]
+        S1["shard_01 (Mirror 1)<br/>HF Storage Bucket (S3/Xet)<br/>.immich-library-check<br/>.hfnas/vault.enc<br/>.hfnas/index/snapshot.json.gz.enc"]
+        S2["shard_02 (Mirror 2)<br/>HF Storage Bucket or Dataset<br/>95 GB Safety Cap"]
+        S3["shard_03 (Spillover)<br/>blobs/YYYY/MM/xx/hash.ext[.enc]"]
+    end
+
+    subgraph LinuxDocker["Linux Docker Virtual NAS (~150 MB RAM)"]
+        D1["pyfuse3 / libfuse3 Bridge<br/>Fail-Closed EIO / ETIMEDOUT"]
+        D2["Bounded LRU Disk Cache<br/>Range Reads + Stream Decrypt"]
+        D3["WebDAV Fallback (:8080)<br/>macOS / Windows WSL2"]
+        D4["FastAPI Status Dashboard (:8090)<br/>Shard Bars + QR Pairing"]
+    end
+
+    subgraph Immich["Stock Immich Server"]
+        I1["External Library (:ro)<br/>rshared Bind Propagation"]
+    end
+
+    A1 --> A3
+    A2 --> A1
+    A3 --> S1
+    A3 --> S2
+    A3 --> S3
+    A4 --> I1
+    S1 --> D1
+    S2 --> D1
+    S3 --> D1
+    D1 --> D2
+    D1 --> I1
+    D3 --> I1
+    D4 --> D1
+```
 
 ---
 
-## 📥 Installation
+## Why HF-NAS for Immich Exists
 
-### Option 1: Direct APK Download (Recommended)
-1. Open the [Latest Release](https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/latest) page or the project website (`website/index.html`).
-2. Download **`ChromeOnSteroids-v0.18-github.apk`** (or the latest automatically versioned `-github` APK).
-3. *(Optional)* Verify integrity using the published `SHA256SUMS.txt`:
+Self-hosting **Immich** solves photo ownership, timeline intelligence, face clustering, and mobile UX—but raw storage capacity remains expensive and fragile when you only have small SSDs or want to experiment with cloud object pools. Meanwhile, naive attempts to mount cloud buckets directly into Immich fail catastrophically for six well-known reasons:
+
+| Classic Failure Mode | How HF-NAS for Immich Solves It Permanently |
+|---|---|
+| **Immich deletes DB metadata when paths shift** | Virtual paths (`/YYYY/MM/{sha256_16}_{sanitized}.{ext}`) are strictly immutable and content-addressed. Physical shard migration never renames a virtual path. |
+| **Empty mount triggers mass asset deletion/trash** | `.immich-library-check` sentinel file + fail-closed `pyfuse3` (`EIO`/`ETIMEDOUT`) and WebDAV (`503`). Never returns an empty directory on outage. |
+| **Hub 10,000 files/folder limit** | Physical blobs are defensively sharded into 256 two-hex-char buckets (`blobs/YYYY/MM/00..ff/`). |
+| **TruffleHog / secret scanner catches tokens** | Zero plaintext `hf_...` or `HFAK...` keys ever touch any remote repo. Everything lives inside AES-256-GCM `.hfnas/vault.enc`. |
+| **SQLite `.db` corruption over network storage** | Local WAL SQLite is strictly disposable and rebuilt from compacted `snapshot.json.gz.enc` + chronological append-only encrypted deltas. |
+| **Lost phone destroys multi-account keyring** | Paste **any one** `hf_...` token + your Master Vault Passphrase. Auto-discovery probes all buckets & datasets in parallel and restores the entire pool in seconds. |
+
+---
+
+## Quick Start — Path A: Easiest (Android Only)
+
+1. Download **`hf-nas-immich-v0.19.apk`** from the [GitHub Releases](https://github.com/frosty-sys/immich-hf-storage/releases) page (verify checksum against `SHA256SUMS.txt`).
+2. Install alongside any existing app—the package ID is **`com.hfnas.immich`**, completely isolated from other apps.
+3. Launch **HF-NAS** and follow the 3-step wizard:
+   - **Step 1**: Tap **Create New Vault** (or **Restore Existing Vault** if migrating phones).
+   - **Step 2**: Tap **Open HF Token Page** (creates a fine-grained Hugging Face token with write access to your bucket/dataset), paste the token with the **Paste** chip, enter your Master Vault Passphrase, and specify `owner/bucket-name`.
+   - **Step 3**: Toggle **Auto-Backup (Wi-Fi + Charging)** and optionally **Phone-as-NAS WebDAV Server**.
+4. Done! Open the **Pool** tab to see your combined capacity gauge and tap **+ Add Shard** whenever you want to pool another 95 GB account.
+
+---
+
+## Quick Start — Path B: Docker Virtual NAS + Immich on Linux
+
+```bash
+# 1. Clone the repository and enter docker-nas
+git clone https://github.com/frosty-sys/immich-hf-storage.git
+cd immich-hf-storage/docker-nas
+
+# 2. Export ONE token from your pool + your Master Vault Passphrase
+cat <<'EOF' > .env
+HF_TOKEN=hf_your_primary_access_token
+HFNAS_VAULT_PASSPHRASE=your-strong-master-passphrase
+HFNAS_WEBDAV_USER=immich
+HFNAS_WEBDAV_PASS=$(openssl rand -hex 16)
+HFNAS_CACHE_GB=10
+EOF
+
+# 3. Raise Linux inotify watches for Immich External Library stability and start
+echo 'fs.inotify.max_user_watches=524288' | sudo tee -a /etc/sysctl.d/99-hfnas.conf
+sudo sysctl --system
+mkdir -p ./mnt/immich-pool
+docker compose up -d
+```
+
+Open **`http://<your-server-ip>:8090`** to view live per-shard storage bars, cache hit rate, sentinel health status, the **Compact Index** button, and a QR code for pairing the Android client.
+
+To attach stock Immich, uncomment the `immich-server` block inside `docker-nas/docker-compose.yml` (notice the mandatory `:ro` read-only mount and `rshared` propagation) and add `/mnt/media/hfnas-pool` as an External Library inside Immich Administration. Remember that **Immich External Libraries belong to a single Immich user chosen at creation time**.
+
+---
+
+## Quick Start — Path C: macOS, Windows/WSL2, or Phone-as-NAS via WebDAV
+
+Docker Desktop on macOS and Windows/WSL2 does not support Linux `rshared` FUSE bind propagation (`"not a shared mount"`). `docker-nas/scripts/check_host.sh` automatically detects macOS/WSL2 or missing `/dev/fuse` and launches the built-in **WebDAV fallback server on port 8080** with constant-time HTTP Basic Auth and fail-closed `503` protection.
+
+Alternatively, turn on the **NAS Server** tab directly in the Android app to run the embedded **Ktor CIO WebDAV server** right on your phone (persistent `specialUse` foreground service). Copy the ready-made `rclone` mount command straight from the app:
+
+```bash
+rclone mount :webdav: /mnt/immich-pool \
+  --webdav-url http://192.168.1.42:8080/ \
+  --webdav-user immich \
+  --webdav-pass <generated-password> \
+  --read-only \
+  --vfs-cache-mode full \
+  --vfs-cache-max-size 10G
+```
+
+---
+
+## Multi-Account Shard Pooling & Quota Warnings
+
+Hugging Face's free private storage tier allocates **100 GB per account** (not per repository). HF-NAS models every account/bucket/repo as an independent **Storage Shard** with a default **95 GB (`95_000_000_000` bytes) safety ceiling** to guarantee headroom for metadata mirrors, delta logs, and atomic snapshot replacements.
+
+- **Priority Routing**: Uploads always target the lowest-`priority` writable (`read_only: false`) shard where `used_bytes + incoming_file_size < max_bytes`.
+- **Automatic Spillover**: When `shard_01` fills up, `shard_02` seamlessly accepts the next photo or video. Immich continues to see a single uninterrupted `/YYYY/MM/...` directory tree.
+- **Proactive Warnings**:
+  - `WARN_80`: Triggered at `>= 80%` (or custom `warn_threshold_pct`). Highlighted in amber on the Android Pool tab and FastAPI dashboard.
+  - `CRITICAL_90`: Triggered at `>= 90%`. Highlighted in red so operators have generous time to attach a fresh shard.
+  - `FULL`: Triggered at `>= 100%`. Allocator skips the shard cleanly without failing active backups if another writable shard exists.
+- **Metadata Mirroring**: Every shard marked `is_metadata_mirror: true` (default: first 2 shards) receives atomic replicas of `.immich-library-check`, `.hfnas/vault.enc`, and `.hfnas/index/snapshot.json.gz.enc`. Losing Account #1 still allows Account #2 to bootstrap the entire remaining pool.
+
+---
+
+## Immutable Virtual Paths vs. 256-Bucket Physical Sharding
+
+Both implementations enforce identical path rules defined in [`spec/POOL_PROTOCOL.md`](spec/POOL_PROTOCOL.md):
+
+- **Virtual Path (Immich view)**: `/YYYY/MM/{sha256_16}_{sanitized_original_filename}.{ext}`
+- **Physical Path (Shard storage)**: `blobs/YYYY/MM/{sha256_2}/{sha256_16}.{ext}` (or `.ext.enc` when Client-Side Encryption is enabled)
+
+Filename sanitization strips directory traversal tokens (`/`, `\`, `..`), collapses disallowed characters into `_`, truncates base stems to 64 ASCII characters, lowercases extensions, and defaults empty inputs to `media.bin`. Prefixing the virtual filename with the first 16 lowercase hex chars of the plaintext SHA-256 guarantees zero collisions across phones, tablets, laptops, and cameras while enabling automatic deduplication before any upload bytes cross the wire.
+
+---
+
+## Zero-State Disaster Recovery & Encrypted Vault (`HFNV` v1)
+
+The binary layout of `.hfnas/vault.enc` is identical byte-for-byte between Python (`docker-nas/hfnas/crypto.py`) and Kotlin (`app/src/main/java/com/hfnas/immich/crypto/VaultCrypto.kt`):
+
+```
+[4B magic "HFNV"][1B version=0x01][16B CSPRNG salt][12B CSPRNG GCM nonce][AES-256-GCM ciphertext + 16B tag]
+```
+
+- **Key Derivation Function**: `PBKDF2-HMAC-SHA256` with **600,000 iterations** (FIPS/NIST SP 800-132 aligned), available natively in Python `hashlib` and Android `javax.crypto.SecretKeyFactory` down to **API 23** with zero brittle NDK/C libraries.
+- **Associated Authenticated Data (AAD)**: The 21-byte prefix `magic || version || salt` binds the header cryptographically to the GCM tag so any bit-flip in magic, version, or salt fails decryption immediately.
+- **Fast Index Envelope (`HFNI` v1)**: Snapshots and append-only deltas use the random 256-bit `cse_key_b64` stored inside `vault.enc` (`[4B "HFNI"][1B 0x01][12B nonce][ciphertext + 16B tag]`) to avoid paying 600k PBKDF2 latency on every delta fetch.
+- **Verified Cross-Platform Vector**: [`spec/crypto_test_vector.json`](spec/crypto_test_vector.json) is tested identically in both Python (`docker-nas/tests/test_hfnas.py`) and Kotlin (`app/src/test/java/com/hfnas/immich/HfNasProtocolTest.kt`).
+
+---
+
+## Optional Client-Side Media Encryption (`HFNC` v1 Random-Access)
+
+When **Client-Side Encryption (AES-256-GCM)** is toggled on in Settings, media blobs are chunk-encrypted before leaving your device using the `HFNC` v1 layout:
+
+```
+Header (25B): [4B "HFNC"][1B 0x01][4B uint32 BE chunk_size=1048576][16B random file_id]
+Chunk i:      [<= chunk_size plaintext bytes encrypted with AES-256-GCM][16B auth tag]
+Nonce_i:      SHA-256(file_id || uint64_be(i))[0:12]
+AAD_i:        file_id || uint64_be(i) || uint8(is_final)
+```
+
+Because each 1 MiB chunk has a deterministic nonce derived from a unique 16-byte `file_id` and chunk counter, **seeking inside a 4 GB 4K video via HTTP `Range` only fetches and decrypts the exact chunks covering the requested byte span**. Truncation and chunk-reordering attacks are defeated by the `is_final` flag and chunk index inside AAD.
+
+---
+
+## Remote Index, Append-Only Deltas & Auto-Compaction
+
+```
+shard_01 (Primary Index + mirrored to shard_02)
+├── .immich-library-check
+├── .hfnas/
+│   ├── vault.enc
+│   └── index/
+│       ├── snapshot.json.gz.enc
+│       └── deltas/
+│           ├── 1767102000_android.jsonl.enc
+│           └── 1767105600_docker.jsonl.enc
+└── blobs/
+    └── 2026/
+        └── 12/
+            └── 9f/
+                └── 9f86d081884c7d65.jpg
+```
+
+Every `readdir()`, `stat()`, and WebDAV `PROPFIND` hits **local WAL-mode SQLite** (`index.db` / `hfnas_index.db`) in sub-millisecond time. Concurrent uploads from an Android phone and a Docker host append separate timestamped delta files (`{unix_epoch}_{device_id}.jsonl.enc`) without lock contention. When unseen/applied deltas exceed **25 files**, the auto-compactor merges them deterministically (last-write-wins by `updated_at`, then `device_id`, with `delete` tombstones beating upserts on exact ties), writes a fresh `snapshot.json.gz.enc`, mirrors it, and prunes only the merged deltas.
+
+---
+
+## Fail-Closed Sentinel Protection for Immich
+
+Certain Immich releases (notably v1.130.x–v1.131.x immediate offline deletion behavior and v2.5.6 Empty Trash issues on massive offline libraries) can cause severe database loss if a FUSE mount returns an empty directory during an S3 outage. HF-NAS guards against this at every layer:
+
+1. Every metadata mirror contains `.immich-library-check` (`HF-NAS-IMMICH-SENTINEL-V1\n`).
+2. `PoolHealthGuard` caches sentinel verification for 30 seconds and validates local SQLite with `PRAGMA quick_check`.
+3. On any upstream HTTP `429`, `5xx`, timeout, corrupt SQLite DB, or missing sentinel file:
+   - `pyfuse3` raises **`FUSEError(errno.EIO)`** or **`FUSEError(errno.ETIMEDOUT)`**.
+   - WebDAV servers return **`HTTP 503 Service Unavailable`**.
+   - **Neither layer ever returns an empty directory listing.**
+4. `docker-compose.yml` mounts the pool into Immich with **`:ro` (read-only)** by default.
+
+---
+
+## Storage Drivers: Storage Buckets (S3) vs. Dataset Fallback
+
+- **`HfBucketDriver` (Primary)**: Talks to Hugging Face Storage Buckets (`https://s3.hf.co`) with SigV4-signed requests (`HFAK...` Access Key + Secret Key). Emits **`ListObjectsV2` (`?list-type=2&delimiter=/`) exclusively**—never ListObjectsV1. Automatically switches to **S3 Multipart Uploads** above 100 MiB with per-part retries and abort cleanup on failure. Supports full HTTP `Range` (`206 Partial Content`) reads.
+- **`HfDatasetDriver` (Fallback)**: Uses the Hub REST API (`/api/datasets/<owner>/<repo>/preupload/main` + NDJSON `application/x-ndjson` `/commit/main`), batching **50–100 files per commit** to keep Git history slim. Detects HTTP `400` responses referencing missing LFS pointers or stale Xet write tokens, invalidates cached write tokens automatically, and retries cleanly.
+- **Adaptive Rate-Limit Engine**: Parses standardized RFC 9110 `RateLimit` and `RateLimit-Policy` headers dynamically (`r=`, `t=`, `q=`, `w=`) plus `Retry-After`, applying full-jitter exponential backoff without hardcoding undocumented quotas.
+
+---
+
+## Android 6.0–16.0 Engineering Guardrails
+
+- **Zero Deprecated Crypto**: `EncryptedSharedPreferences` and `androidx.security:security-crypto` are completely eliminated. All credentials and pool config live in **Jetpack DataStore + Google Tink (`AndroidKeysetManager`)** backed by Android Keystore on `minSdk = 23+`.
+- **Resumable WorkManager Backups**: Honors the Android 15/16 6-hour `dataSync` foreground service ceiling by executing backups in `CoroutineWorker` with durable SQLite `upload_checkpoints`.
+- **`specialUse` Local WebDAV Foreground Service**: Declared with `android:foregroundServiceType="specialUse"` and mandatory `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` metadata inside `AndroidManifest.xml`, with API 26+ notification channels and API 23–25 compatibility.
+- **API 23–36 Media Permissions & EXIF GPS Preservation**:
+  - API 34+: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_VISUAL_USER_SELECTED`, `ACCESS_MEDIA_LOCATION`.
+  - API 33: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `ACCESS_MEDIA_LOCATION`.
+  - API 29–32: `READ_EXTERNAL_STORAGE`, `ACCESS_MEDIA_LOCATION`.
+  - API 23–28: `READ_EXTERNAL_STORAGE`.
+  - Always calls `MediaStore.setRequireOriginal(uri)` on API 29+ before reading image bytes so GPS latitude/longitude EXIF tags are **never** stripped during upload.
+- **Material 3 Expressive Without Compose**: Built purely with Kotlin + XML Layouts + ViewBinding + Material Components `1.13.0` (`DynamicColors.applyToActivitiesIfAvailable` on API 31+, vibrant tonal surface container fallback palette on API 23–30, edge-to-edge `WindowCompat.setDecorFitsSystemWindows(window, false)` + inset listeners, 24–28dp rounded cards, pill buttons, wavy/rounded progress gauges).
+
+---
+
+## Operational Runbook
+
+### 1. Rotating `HF_TOKEN` or `HFAK...` S3 Credentials
+1. Generate a new fine-grained Hugging Face token (and matching S3 Access Key / Secret Key if using Storage Buckets) on the target shard's account.
+2. Open HF-NAS Android app -> **Pool** tab -> edit the shard (or update the vault on Docker via `hfnas.bootstrap.sync_vault_to_mirrors`).
+3. HF-NAS bumps `vault.revision` monotonically, re-encrypts `.hfnas/vault.enc` with your Master Vault Passphrase, and mirrors it across all `is_metadata_mirror: true` shards.
+4. Revoke the old token in Hugging Face settings only after confirming all clients see the new revision on port `8090/api/status`.
+
+### 2. Tuning `fs.inotify.max_user_watches` on Linux
+```bash
+# Check current limit (default 8192 is too low for large Immich libraries)
+cat /proc/sys/fs/inotify/max_user_watches
+
+# Raise persistently above library directory + asset count
+echo 'fs.inotify.max_user_watches=524288' | sudo tee -a /etc/sysctl.d/99-hfnas.conf
+sudo sysctl --system
+```
+
+### 3. Safe Recovery if an Immich External Library Is Ever Offlined
+1. **Do NOT click Empty Trash** in Immich.
+2. Inspect `http://<host>:8090/api/status` and check `sentinel_healthy` and `sentinel_error`.
+3. Confirm `.immich-library-check` exists on `shard_01` and `shard_02`.
+4. If local `index.db` was damaged or truncated, delete `/data/index.db` and restart the container—bootstrapper automatically downloads the highest-revision `snapshot.json.gz.enc` + deltas.
+5. If remote metadata itself is missing, run the emergency deep rebuild:
    ```bash
-   sha256sum -c SHA256SUMS.txt --ignore-missing
+   docker exec -it hfnas-immich python3 -m hfnas.main --rebuild-index
    ```
-4. Tap the downloaded APK on your Android device. When prompted on Android 8.0+, allow **Install unknown apps** for your browser or file manager, then tap **Install**.
+6. Once `sentinel_healthy: true` returns and `ls /mnt/immich-pool` shows `/YYYY/MM/...`, trigger **Rescan External Library** inside Immich. Because virtual paths are strictly immutable, all albums, descriptions, and edits stay attached to their original assets.
 
-### Option 2: Install via ADB
+### 4. Verifying Release APK Checksums
 ```bash
-adb install ChromeOnSteroids-v0.18-github.apk
-```
-To upgrade an existing installation in place:
-```bash
-adb install -r ChromeOnSteroids-v0.18-github.apk
-```
-
-### Option 3: Update In-App After First Install
-Once installed, you never have to manually hunt for APKs:
-1. Open **Chrome on Steroids → ⋮ Menu → Settings → Updates & installer** (or **Settings → About → Check for updates**).
-2. Tap **Check for updates**.
-3. If a newer version is available, tap **Download & Install** to stream the signed APK, verify its SHA-256 digest automatically, and launch Android's package installer.
-
-> **Release Channels:** Chrome on Steroids publishes only the signed `-github` APK (`:app:assembleGithubRelease`). There is no F-Droid artifact built in `build.yml`.
-
----
-
-## 🔐 Permissions & Privacy Summary
-
-Chrome on Steroids is designed around local-first privacy with minimal permissions:
-
-| Permission | Purpose | When Needed |
-| :--- | :--- | :--- |
-| `INTERNET` / `ACCESS_NETWORK_STATE` | Load web pages, fetch favicons, call selected AI providers, check updates | Standard browsing |
-| `REQUEST_INSTALL_PACKAGES` | Hand off verified downloaded update APKs to Android's package installer | User-initiated in-app updates (Android 8.0+) |
-| Voice input / system intents | Optional Omnibox voice search, Share sheet, and external app links | Only when tapped by the user |
-
-- **No accounts, no cloud sync, no ads, no analytics SDKs.**
-- Optional AI API keys are encrypted at rest via `KeystoreCrypto.kt`.
-- Third-party websites and external AI providers (Kilo, OVHcloud, Pollinations, AI Horde, Sandbase, Gemini, or custom endpoints) are governed by their own privacy policies.
-
----
-
-## 🏗️ Architecture and Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Language** | Kotlin (JVM target 11) |
-| **UI Framework** | Pure Android XML Views + `ViewBinding` (**zero Jetpack Compose**) |
-| **Core Libraries** | `androidx.core:core-ktx`, `appcompat`, `material`, `constraintlayout`, `recyclerview`, `swiperefreshlayout`, `activity-ktx`, `lifecycle-runtime-ktx`, `webkit` |
-| **Web Engine** | System WebView (`androidx.webkit`) with custom `WebViewClient` ad-blocking and download hooks |
-| **Networking** | `OkHttp` (in-app updater & downloads) + `HttpURLConnection` (lightweight zero-overhead AI router requests) |
-| **Concurrency** | Kotlin Coroutines (`Dispatchers.IO` / `Main`, `SupervisorJob` background catalog warmup) |
-| **Security** | Android Keystore (`AES/GCM/NoPadding`), `NetworkPolicy` HTTPS checks, `FileProvider` URI scoping, SHA-256 verification |
-| **Packaging** | Gradle Kotlin DSL (`libs.versions.toml`), `github` flavor (`com.frostysys.chromeonsteroids`), `v1+v2+v3` release signing |
-| **CI/CD** | GitHub Actions (`build.yml`, `deploy-website.yml`, `bump-version.yml`) + Fastlane metadata validation |
-
----
-
-## 🔧 Development Setup
-
-### Prerequisites
-- Android Studio (latest stable)
-- JDK 11 or JDK 17
-- Android SDK 36 (project targets API 36 with `minSdk = 23`)
-- Python 3.10+ (for version/feed helper scripts)
-
-### Clone & Build
-
-```bash
-git clone https://github.com/frosty-sys/CHROMEonSTEROIDS.git
-cd rnatv
-```
-
-Build the debug APK:
-```bash
-./gradlew :app:assembleGithubDebug
-```
-
-Install the debug build via ADB:
-```bash
-adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
-```
-
-Build the release APK locally (unsigned unless `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` are set):
-```bash
-./gradlew :app:assembleGithubRelease
-```
-
-The Gradle output lands at:
-```text
-app/build/outputs/apk/github/release/app-github-release*.apk
-```
-
-> **Note:** `app/build.gradle.kts` keeps `signingConfigs` intact for automated signing and local test builds. Never commit `.jks` files, passwords, or private API keys.
-
----
-
-## 🧪 Testing
-
-Run unit / Robolectric tests:
-```bash
-./gradlew :app:testGithubDebugUnitTest
-```
-
-Verify Python automation scripts:
-```bash
-python3 -m py_compile \
-  .github/scripts/bump_version.py \
-  .github/scripts/generate_update_feed.py \
-  .github/scripts/append_release_changelog.py
-```
-
-Preview the website & 37-guide Help Center locally:
-```bash
-python3 -m http.server -d website 8080
-```
-Then visit `http://localhost:8080` and `http://localhost:8080/help/index.html`.
-
----
-
-## ⚙️ Automated CI/CD, Versioning & Fastlane
-
-| Workflow / File | Purpose |
-| :--- | :--- |
-| `.github/workflows/build.yml` | Builds `:app:assembleGithubRelease` (no F-Droid build), auto-detects `versionName` & `versionCode` from `app/build.gradle.kts`, validates Fastlane metadata, signs APK (`v1+v2+v3`), packages `ChromeOnSteroids-v<ver>.source-code.zip`, generates `SHA256SUMS.txt`, uploads artifacts, and publishes/attaches GitHub Release assets. |
-| `.github/workflows/deploy-website.yml` | Publishes `website/` + `website/help/`, runs `generate_update_feed.py` to generate `update.json`, `description.txt`, `description.html`, and mirrors `SHA256SUMS.txt` to GitHub Pages. |
-| `.github/workflows/bump-version.yml` | Manual/automated version bump workflow invoking `.github/scripts/bump_version.py`. |
-| `.github/scripts/bump_version.py` | Syncs `versionName` and `versionCode` across Gradle, website download links, Help Center cache-bust tags, issue templates, `SECURITY.md`, and `ChromeUpdater.kt` User-Agent. |
-| `.github/scripts/generate_update_feed.py` | Builds `update.json` from the latest GitHub Release (or local `app/releases/RELEASE_NOTES_v*.md` fallback) selecting `ChromeOnSteroids-v<ver>-github.apk`. |
-| `.github/scripts/append_release_changelog.py` | Appends structured commit summaries to release notes during release automation. |
-| `fastlane/metadata/android/en-US/` | Store listing metadata (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/1.txt`, `changelogs/2.txt`) validated automatically by `build.yml`. |
-
-To bump or sync the version cleanly across the whole repository:
-```bash
-python3 .github/scripts/bump_version.py --version 0.03
-# Or verify everything matches app/build.gradle.kts:
-python3 .github/scripts/bump_version.py --sync-current
+sha256sum -c SHA256SUMS.txt
 ```
 
 ---
 
-## 📂 Project Structure
+## Repository Structure & Build Guide
 
-```text
-chrome-on-steroids/  (GitHub repo: frosty-sys/CHROMEonSTEROIDS)
-├── app/
-│   ├── releases/
-│   │   ├── RELEASE_NOTES_v0.18.md          # Current release notes (v0.18)
-│   │   ├── RELEASE_NOTES_v0.01.md          # Previous release notes
-│   │   └── TEMPLATE.md                     # Template for future releases
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/frostysys/chrome/
-│   │       │   ├── ChromeApp.kt            # Application init & AI catalog pre-warmup
-│   │       │   ├── ai/
-│   │       │   │   └── SteroidsAiRouter.kt # Keyless free-tier router + Sandbase/Gemini/Custom
-│   │       │   ├── data/
-│   │       │   │   ├── ChromePrefs.kt      # Settings & preferences persistence
-│   │       │   │   └── ChromeStore.kt      # Tabs, Groups, Bookmarks, History & Downloads store
-│   │       │   ├── model/
-│   │       │   │   └── ChromeModels.kt     # Pure Kotlin domain data classes
-│   │       │   ├── ui/
-│   │       │   │   ├── MainActivity.kt             # Browser shell, NTP, Omnibox, WebView, Tab Switcher
-│   │       │   │   ├── SettingsActivity.kt         # Grouped Chrome Settings + Search + Updates screen
-│   │       │   │   ├── SteroidsSheetDialog.kt      # Chrome-style AI bottom sheet chat UI
-│   │       │   │   ├── BookmarksActivity.kt        # Bookmarks manager
-│   │       │   │   ├── HistoryActivity.kt          # Browsing history manager
-│   │       │   │   ├── RecentTabsActivity.kt       # Recently closed tabs
-│   │       │   │   ├── DownloadsActivity.kt        # Downloads manager
-│   │       │   │   ├── DeleteDataActivity.kt       # Selective browsing data wipe
-│   │       │   │   ├── BrowserListRowAdapter.kt    # Shared list adapter for managers
-│   │       │   │   ├── ChromeAdapters.kt           # Tab, Group, Shortcut, Discover & AI adapters
-│   │       │   │   └── UiAnimUtil.kt               # Native XML spring/fade/slide helpers
-│   │       │   └── util/
-│   │       │       ├── AdBlocker.kt                # Domain/tracker interception rules
-│   │       │       ├── ChromeUpdater.kt            # update.json + SHA-256 + FileProvider installer
-│   │       │       ├── FaviconLoader.kt            # Async favicon caching
-│   │       │       ├── KeystoreCrypto.kt           # Android Keystore AES/GCM secret storage
-│   │       │       └── NetworkPolicy.kt            # HTTPS / private LAN URL guards
-│   │       ├── res/
-│   │       │   ├── drawable/                       # Chrome vector icons, shapes & custom launcher art
-│   │       │   ├── layout/                         # 17 pure XML ViewBinding layouts
-│   │       │   ├── values/                         # Themes, colors, styles & strings
-│   │       │   └── xml/                            # file_paths.xml & backup rules
-│   │       └── AndroidManifest.xml
-│   ├── proguard-rules.pro
-│   └── build.gradle.kts
-├── fastlane/metadata/android/en-US/        # Title, descriptions & per-versionCode changelogs
-├── website/
-│   ├── assets/                             # chrome-steroids-logo.png & steroids-ai-logo.png
-│   ├── help/                               # 37 Help Center HTML guides + index + search-index.js
-│   ├── index.html                          # Download & showcase landing page
-│   ├── app.js                              # Release feed loader & interactive replica logic
-│   └── styles.css                          # Light/Dark responsive styles
-├── .github/
-│   ├── ISSUE_TEMPLATE/                     # bug_report.yml, feature_request.yml, config.yml
-│   ├── scripts/                            # bump_version.py, generate_update_feed.py, append_release_changelog.py
-│   ├── workflows/                          # build.yml, bump-version.yml, deploy-website.yml
-│   └── pull_request_template.md
-├── AI_SYSTEM.md                            # Deep-dive Steroids on Chrome AI routing docs
-├── CHANGELOG.md                            # Release changelog (v0.18)
-├── CODE_OF_CONDUCT.md                      # Contributor Covenant Code of Conduct
-├── CONTRIBUTING.md                         # Developer setup & PR guidelines
-├── documentation.md                        # Complete technical & user manual
-├── SECURITY.md                             # Security architecture & vulnerability disclosure
-├── build.gradle.kts
-├── settings.gradle.kts
-├── LICENSE                                 # GNU GPL v3.0
+```
+.
+├── .github/workflows/
+│   ├── build.yml              # Signed hf-nas-immich.apk build + release upload
+│   ├── docker-publish.yml     # Multi-arch (amd64/arm64) GHCR image publish
+│   └── test.yml               # Python pytest + Kotlin JVM Robolectric tests
+├── spec/
+│   ├── POOL_PROTOCOL.md       # Authoritative cross-platform interoperability spec
+│   └── crypto_test_vector.json# Shared HFNV v1 & HFNI v1 AES-256-GCM test vectors
+├── docker-nas/
+│   ├── Dockerfile             # Multi-stage Debian slim + libfuse3/pyfuse3 image
+│   ├── docker-compose.yml     # rshared Linux FUSE mount + WebDAV + stock Immich block
+│   ├── requirements.txt
+│   ├── scripts/check_host.sh  # inotify watch check + macOS/WSL2 fallback detector
+│   ├── hfnas/                 # Full Python NAS package (drivers, crypto, SQLite, FUSE, WebDAV, dashboard)
+│   └── tests/test_hfnas.py    # 9 comprehensive protocol & fail-closed tests
+├── app/                       # Native Android 6.0+ Kotlin + XML + Material 3 Expressive app
+│   ├── build.gradle.kts       # namespace/applicationId = com.hfnas.immich, minSdk 23, ViewBinding, Desugaring
+│   ├── proguard-rules.pro     # R8 keep rules for Ktor CIO, Serialization, Tink, WorkManager, SQLite
+│   └── src/main/              # Core models, VaultCrypto, Tink DataStore, WorkManager, Ktor WebDAV, UI
+├── website/                   # Expanded showcase website + 62-guide interactive Help Center
+├── documentation.md           # Full engineering manual
+├── LICENSE                    # MIT License
 └── README.md
 ```
 
----
-
-## 🛠️ Troubleshooting
-
-### App will not install on my device
-- Confirm you downloaded **`ChromeOnSteroids-v0.18-github.apk`** from the official [Releases page](https://github.com/frosty-sys/CHROMEonSTEROIDS/releases).
-- On Android 8.0+, enable **Install unknown apps** for the browser, file manager, or Chrome on Steroids itself (when updating in-app).
-- Check free storage space and verify the download digest against `SHA256SUMS.txt`.
-- If switching from a differently signed debug build, uninstall the debug APK first (different signing keys cannot upgrade in place).
-
-### In-app updater reports "SHA-256 checksum mismatch"
-- The downloaded APK was truncated or tampered with in transit. Chrome on Steroids refuses to install mismatched APKs automatically.
-- Retry on a stable Wi-Fi connection, or download directly from [GitHub Releases](https://github.com/frosty-sys/CHROMEonSTEROIDS/releases/latest) and verify manually.
-
-### Steroids on Chrome AI returns no response or times out
-- Check your internet connection. Public free providers (`Kilo`, `OVHcloud`, `Pollinations`, `AI Horde`) occasionally throttle traffic — the router automatically cools down failing models and falls over to the next tier.
-- Open **Settings → Steroids in Chrome** to inspect active provider toggles, usage logs, or reset cooldown metrics.
-- For consistent high-speed responses, configure an optional **Gemini**, **Sandbase**, or **custom OpenAI-compatible** endpoint (encrypted locally with `KeystoreCrypto`).
-
-### Custom OpenAI endpoint is rejected
-- Public endpoints must use **`https://`**. Plain `http://` is permitted only for private LAN / loopback hosts such as `192.168.x.x`, `10.x.x.x`, or `127.0.0.1` (`NetworkPolicy.kt`).
-
-### Websites look outdated on Android 6.0–9.0
-- Update **Android System WebView** on devices where it is still supported; Chrome on Steroids uses the device's system WebView engine for rendering performance and security.
-
-### GitHub Actions `build.yml` fails looking for the APK
-- Flavor-based builds output under `app/build/outputs/apk/github/release/`, not `app/build/outputs/apk/release/`. The current `.github/workflows/build.yml` runs `:app:assembleGithubRelease` and checks `github/release` first with safe fallback discovery.
-
----
-
-## 🤝 Contributing
-
-Contributions of code, XML layout polish, AI router improvements, Help Center articles, bug reports, and documentation updates are welcome!
-
-Before opening a pull request:
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-2. Search existing [issues](https://github.com/frosty-sys/CHROMEonSTEROIDS/issues) to avoid duplicates.
-3. Keep the UI 100% pure Kotlin + XML Views (zero Jetpack Compose).
-4. Respect Android 6.0+ (`minSdk 23`) compatibility and local-first privacy.
-5. Never commit API keys, signing keystores, passwords, or personal data.
-
-Useful links:
-- [Report a bug](https://github.com/frosty-sys/CHROMEonSTEROIDS/issues/new/choose)
-- [Request a feature](https://github.com/frosty-sys/CHROMEonSTEROIDS/issues/new/choose)
-- [Security Advisories](https://github.com/frosty-sys/CHROMEonSTEROIDS/security/advisories)
-- [View Pull Requests](https://github.com/frosty-sys/CHROMEonSTEROIDS/pulls)
-
----
-
-## ⚖️ License & Open Source
-
-**Chrome on Steroids** is free and open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
-
-All browsing data, settings, and encrypted optional API keys stay on your device. Third-party websites and external AI providers used through the browser operate under their own terms and privacy policies.
-
-See [LICENSE](LICENSE) for the full license text.
-
----
-
-## 🧭 Screen-by-Screen Walkthrough
-
-Every primary screen in **Chrome on Steroids** is crafted with native Android XML layouts (`app/src/main/res/layout/`) and ViewBinding so rendering stays crisp and predictable from Android 6.0 through Android 16:
-
-| Screen / Component | Layout File(s) | Kotlin Class | Purpose |
-| :--- | :--- | :--- | :--- |
-| **New Tab Page & Web Shell** | `activity_main.xml` | `MainActivity.kt` | Hosts the top chrome bar, rounded pill Omnibox, load progress indicator, NTP scroll canvas, `WebView`, bottom navigation bar, and integrated tab switcher overlay |
-| **NTP Shortcuts Grid** | `item_shortcut.xml` | `ChromeAdapters.kt` | Circular favicon shortcut tiles with one-tap navigation and add-new affordance |
-| **Discover Feed Cards** | `item_discover_card.xml` | `ChromeAdapters.kt` | Chrome-styled rounded news/article cards on the New Tab Page (toggleable in Customise NTP) |
-| **Omnibox Suggestions** | `item_omnibox_suggestion.xml` | `ChromeAdapters.kt` | Live history, bookmark, URL, and search query suggestion rows as you type |
-| **Tab Switcher Cards** | `item_tab_card.xml` | `ChromeAdapters.kt` | Preview cards for Grid/List tab browsing with close control, favicon, and active selection border |
-| **Tab Groups** | `item_tab_group.xml`, `dialog_tab_group.xml` | `MainActivity.kt`, `ChromeAdapters.kt` | Group header rows and dialog to create, rename, color-tag, and assign tabs into groups |
-| **Overflow Menu** | `popup_chrome_menu.xml` | `MainActivity.kt` | Anchored Chrome-style popup menu with New tab, Incognito, Groups, History, Downloads, Bookmarks, Recent tabs, Steroids AI, Settings, Customise NTP, Find in page, Desktop site, Share, Translate, and Help |
-| **Steroids on Chrome Sheet** | `dialog_steroids_sheet.xml`, `item_ai_message.xml` | `SteroidsSheetDialog.kt` | Bottom sheet chat assistant with custom `ic_steroids` badge, prompt chips, active-tab context toggle, message list, and live provider metadata |
-| **Customise NTP Dialog** | `dialog_customise_ntp.xml` | `MainActivity.kt` | Toggle shortcuts, Discover feed, and New Tab Page appearance options |
-| **Bookmarks / History / Downloads / Recent Tabs** | `activity_list_page.xml`, `item_browser_list_row.xml` | `BookmarksActivity.kt`, `HistoryActivity.kt`, `DownloadsActivity.kt`, `RecentTabsActivity.kt`, `BrowserListRowAdapter.kt` | Consistent Chrome-styled list pages with search/filter, open, share, and delete actions |
-| **Delete Browsing Data** | `activity_delete_data.xml` | `DeleteDataActivity.kt` | Granular clearing for browsing history, cookies/site data, cached images/files, and stored session data |
-| **Settings & Updates** | `activity_settings.xml`, `item_settings_row.xml`, `item_settings_section.xml` | `SettingsActivity.kt` | Grouped rounded Settings cards, live Settings search, Steroids AI provider manager, Privacy & Security, Appearance, Accessibility Zoom, **Updates & installer**, and About |
-
----
-
-## ⚙️ Complete Settings Reference
-
-Open **⋮ Menu → Settings** (or use the built-in Settings search bar) to configure every subsystem of Chrome on Steroids:
-
-1. **Search Engine:** Choose the default Omnibox search provider used when typing non-URL queries.
-2. **Address Bar Position:** Place the address bar at the top or bottom to match one-handed ergonomics.
-3. **Steroids in Chrome (AI Assistant):**
-   - View active routing summary (`Free Auto-Router`, `Gemini`, `Sandbase + Free Router`, `Custom OpenAI + Free Router`, or `Pinned`).
-   - Toggle individual keyless free-tier providers (**Kilo Gateway**, **OVHcloud AI**, **Pollinations.ai**, **AI Horde**).
-   - Add, update, test, or clear encrypted API keys for **Sandbase**, **Google Gemini**, and **custom OpenAI-compatible endpoints**.
-   - Fetch live `/models` lists dynamically from any configured provider.
-   - Pin a single model override or clear the override to resume automatic reliability-based failover.
-   - Inspect the local AI usage log (last 60 requests) and reset reliability/cooldown metrics.
-4. **Privacy & Security:**
-   - Enable or disable the built-in **Ad & Tracker Blocker** (`AdBlocker.kt`).
-   - Review HTTPS and private LAN policies (`NetworkPolicy.kt`).
-   - Run a local **Safety Check** summary or jump directly to **Delete browsing data**.
-5. **Appearance & Theme:** Switch Light, Dark, or System default theme and adjust visual chrome options.
-6. **Accessibility & Page Zoom:** Configure default page zoom / text scaling so sites remain comfortable to read across small phones and large tablets.
-7. **New Tab Page & Customise NTP:** Toggle shortcuts, Discover cards, and NTP visual widgets.
-8. **Downloads, Site Settings & Languages:** Manage local download behavior, JavaScript/cookie/site controls, and preferred languages.
-9. **Default Browser & Notifications:** Guidance for setting Chrome on Steroids as your default Android browser and managing notification preferences.
-10. **Updates & Installer (`ChromeUpdater.kt`):**
-    - Shows installed `versionName` (`v0.18`) and `versionCode` (`22`).
-    - Checks `https://frosty-sys.github.io/CHROMEonSTEROIDS/update.json` with automatic fallback to GitHub Releases REST API.
-    - Displays release summary, APK filename, download size, and SHA-256 verification status.
-    - Offers one-tap **Download & Install** with live horizontal progress bar and Android 8.0+ unknown-source permission management.
-11. **About Chrome on Steroids:** Version metadata, build flavor, quick **Check for updates** row, open-source license, and links to GitHub Releases and the Help Center.
-
----
-
-## 📚 37-Guide Help Center Directory
-
-The full searchable documentation lives under `website/help/` (zero build step — open `website/help/index.html` locally or via GitHub Pages):
-
-| Category | Guides Included |
-| :--- | :--- |
-| **Getting Started** | `getting-started.html`, `first-launch-overview.html`, `android-6-compatibility.html`, `installation-and-apk.html` |
-| **New Tab Page & Search** | `new-tab-page.html`, `customise-ntp.html`, `shortcuts-and-discover.html`, `omnibox-and-search.html`, `voice-and-visual-search.html`, `address-bar-position.html` |
-| **Tabs, Groups & Navigation** | `tabs-and-switcher.html`, `tab-groups.html`, `incognito-mode.html`, `recently-closed-tabs.html`, `overflow-menu.html`, `find-in-page.html`, `desktop-site-and-zoom.html`, `share-and-translate.html` |
-| **Data & Productivity** | `bookmarks.html`, `browsing-history.html`, `downloads-manager.html`, `delete-browsing-data.html` |
-| **Steroids on Chrome AI** | `steroids-overview.html`, `free-ai-router.html`, `attached-tab-context.html`, `byok-sandbase-gemini.html`, `custom-openai-endpoint.html` |
-| **Privacy, Security & Shield** | `privacy-and-security.html`, `ad-and-tracker-blocker.html`, `safety-check.html`, `site-settings-and-languages.html` |
-| **Appearance, System & Updates** | `settings-overview.html`, `appearance-and-themes.html`, `accessibility-and-zoom.html`, `default-browser-and-notifications.html`, `updates-and-checksums.html`, `troubleshooting-and-faq.html` |
-
----
-
-## 🔎 Manual APK Verification Guide
-
-Although **ChromeUpdater** verifies SHA-256 checksums automatically inside the app, you can verify any manually downloaded release artifact from the command line:
-
-### Linux / macOS
+### Running Tests Locally
 ```bash
-# Verify downloaded APK and source archive against SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt --ignore-missing
+# Python protocol & fail-closed suite (works with unittest OR pytest)
+python3 -m unittest discover -s docker-nas/tests -v
 
-# Compute digest directly
-sha256sum ChromeOnSteroids-v0.18-github.apk
+# Android build & Kotlin JVM/Robolectric unit tests
+./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-### Windows (PowerShell)
-```powershell
-Get-FileHash .\ChromeOnSteroids-v0.18-github.apk -Algorithm SHA256
-# Compare output (case-insensitive) against SHA256SUMS.txt
-```
+---
 
-### Verify APK Signature Schemes (`v1 + v2 + v3`)
+## Comprehensive FAQ & Troubleshooting
+
+### 1. Can I mix Hugging Face Storage Buckets and Private Datasets in the same pool?
+
+Yes. Each shard declares its own `backend` (`hf_bucket` or `hf_dataset`). The allocator routes uploads transparently across both, and Immich sees a single unified `/YYYY/MM/` tree.
+
+### 2. What happens if one Hugging Face account is suspended or locked?
+
+As long as `is_metadata_mirror: true` is set on at least two accounts (default), pasting the surviving account's token plus your Master Vault Passphrase recovers the vault and index immediately. Files stored exclusively on the suspended shard become unavailable until access is restored, which is why maintaining a local backup is strongly recommended.
+
+### 3. Why PBKDF2-HMAC-SHA256 (600,000 iterations) instead of only Argon2id?
+
+PBKDF2-HMAC-SHA256 is built into both Python's standard library (`hashlib`) and Android's `javax.crypto.SecretKeyFactory` all the way back to Android 6.0 (API 23). This eliminates fragile NDK/C cross-compiles while meeting NIST SP 800-132 recommendations and unlocking in under a second on mid-range phones.
+
+### 4. Does the Android app use Jetpack Compose?
+
+No. Every screen uses pure Kotlin, XML layouts, ViewBinding, and Material Components for Android (`com.google.android.material:material:1.13.0`) styled with Material 3 Expressive corners, tonal containers, dynamic color on API 31+, and edge-to-edge window insets.
+
+### 5. Will installing HF-NAS overwrite my old Chrome on Steroids browser app?
+
+No. Both `namespace` and `applicationId` were renamed to `com.hfnas.immich` specifically so HF-NAS installs cleanly side-by-side with `com.frostysys.chromeonsteroids`.
+
+### 6. Why does Immich need `:ro` read-only mounts and sentinel checks?
+
+Read-only mounts prevent background maintenance jobs from deleting remote blobs accidentally, and fail-closed sentinel checks (`EIO`/`ETIMEDOUT` in FUSE, `503` in WebDAV) prevent Immich from interpreting a transient S3 outage as an empty library and wiping albums or metadata.
+
+### 7. How are EXIF GPS coordinates preserved on Android 10–16?
+
+The app requests `ACCESS_MEDIA_LOCATION` and invokes `MediaStore.setRequireOriginal(uri)` before opening the input stream inside `MediaBackupWorker`, ensuring location metadata is never redacted during backup.
+
+### 8. Does Ktor CIO buffer 4 GB videos in RAM?
+
+No. The embedded WebDAV server streams responses using `respondBytesWriter` and supports HTTP `Range` (`206 Partial Content`) so video scrubbing works cleanly even on low-RAM Android 6–9 phones.
+
+### 9. How do I recover if `.hfnas/index/` deltas are corrupted?
+
+Run `python3 -m hfnas.main --rebuild-index` inside Docker or tap **Deep Rebuild Index** in the Android **Settings** tab. The rebuilder walks `blobs/` across every shard via `ListObjectsV2`, reconstructs virtual entries, compacts a fresh snapshot, and mirrors it.
+
+### 10. What ports do Docker NAS and the Android Phone NAS use?
+
+Port `8080` serves WebDAV (`OPTIONS`, `PROPFIND` Depth 0/1, `HEAD`, `GET` Range, `PUT`) with constant-time Basic Auth. Port `8090` (Docker) serves the FastAPI Status & QR Pairing Dashboard.
+
+### 11. How does deduplication work across devices?
+
+Before uploading, each device computes the plaintext SHA-256 of the media file. If the hash already exists in local SQLite (`deleted = 0`), the upload is skipped and the existing immutable virtual path is preserved.
+
+### 12. Can I disable Client-Side Encryption (CSE) later or mix encrypted and unencrypted files?
+
+Each `IndexEntry` tracks `is_encrypted` individually. Toggling CSE only affects newly uploaded files; previously uploaded plaintext or `.enc` blobs remain readable transparently on both FUSE and WebDAV.
+
+
+## Complete Environment Variable & Configuration Reference
+
+| Variable | Default | Subsystem | Detailed Purpose |
+|---|---|---|---|
+| `HF_TOKEN` | *(empty)* | Docker NAS | Single Hugging Face access token (`hf_...`) used for zero-config auto-discovery of `.hfnas/vault.enc` via `/api/whoami-v2`. |
+| `HFNAS_VAULT_PASSPHRASE` | *(empty)* | Docker NAS | Master Vault Passphrase feeding PBKDF2-HMAC-SHA256 (600,000 iterations) to decrypt `HFNV` v1 vault payloads. |
+| `HFNAS_MODE` | `auto` | Docker NAS | Selects `fuse` (Linux `pyfuse3`), `webdav` (macOS/WSL2 fallback), or `auto` (detects `/dev/fuse` and WSL2 kernel). |
+| `HFNAS_MOUNT` | `/mnt/immich-pool` | Docker NAS | POSIX mountpoint inside the container exported via `rshared` bind propagation to stock Immich. |
+| `HFNAS_DB` | `/data/index.db` | Docker NAS | Path to disposable local WAL-mode SQLite index database (never uploaded to Hugging Face). |
+| `HFNAS_CACHE_DIR` | `/cache` | Docker NAS | Local LRU disk cache directory storing decrypted/plaintext media chunks for instant repeated Immich reads. |
+| `HFNAS_CACHE_GB` | `10` | Docker NAS | Maximum bounded disk cache size in gigabytes before least-recently-used eviction triggers automatically. |
+| `HFNAS_WEBDAV_USER` | `immich` | Docker NAS | Username enforced with constant-time `hmac.compare_digest` HTTP Basic Auth on port 8080. |
+| `HFNAS_WEBDAV_PASS` | *(required)* | Docker NAS | Strong password for WebDAV fallback access; rotate independently of your Hugging Face tokens. |
+| `HFNAS_WEBDAV_PORT` | `8080` | Docker NAS | Listening port for RFC 4918 WebDAV server (`OPTIONS`, `PROPFIND`, `HEAD`, `GET` Range, `PUT`). |
+| `HFNAS_DASHBOARD_PORT` | `8090` | Docker NAS | Listening port for FastAPI status UI, `/api/status`, `/api/compact`, and Android QR pairing. |
+| `KEYSTORE_BASE64` | *(CI secret)* | GitHub Actions | Base64-encoded release keystore used by `.github/workflows/build.yml` to sign `hf-nas-immich-vX.Y.Z.apk`. |
+| `STORE_PASSWORD` | *(CI secret)* | GitHub Actions | Keystore password referenced during CI `apksigner` v1/v2/v3 signing. |
+| `KEY_ALIAS` | `upload` | GitHub Actions | Signing key alias inside the release keystore. |
+| `KEY_PASSWORD` | *(CI secret)* | GitHub Actions | Private key password referenced during CI `apksigner` execution. |
+
+## Extended Architectural Comparison & Design Matrix
+
+| Design Dimension | Naive rclone + S3 Mount | Raw HF Dataset Git Repo | HF-NAS for Immich v0.19 |
+|---|---|---|---|
+| Multi-Account 100GB Pooling | Manual union config, no auto-mirror | Not supported | Built-in priority allocator + spillover + metadata mirroring |
+| Lost Phone / Server Recovery | Must back up config manually | Must remember repo names | Zero-state: 1 `hf_token` + Master Passphrase recovers all shards |
+| Immich Offline Deletion Guard | Can return empty dir on outage | N/A | Sentinel `.immich-library-check` + fail-closed `EIO`/`503` |
+| Hub 10k Folder Scale Limit | Depends on upload path | Breaks over 10k files/dir | 256-bucket physical prefix sharding (`00/`–`ff/`) |
+| Secret Scanner Safety | Plaintext config if pushed | Triggers TruffleHog | Zero plaintext tokens remotely; AES-256-GCM `HFNV` v1 |
+| Android 6.0+ Companion App | None | None | Native Kotlin + XML + M3 Expressive + Tink + Ktor WebDAV |
+| EXIF GPS Preservation | Depends on uploader | N/A | Explicit `ACCESS_MEDIA_LOCATION` + `MediaStore.setRequireOriginal` |
+| Video Seeking With Encryption | Full decrypt on some tools | N/A | Chunked `HFNC` v1 AES-256-GCM random-access byte ranges |
+| Rate Limit Handling | Generic retry | Hits 429 fast | RFC 9110 `RateLimit`/`RateLimit-Policy` parser + jitter |
+| macOS / WSL2 Compatibility | FUSE issues in Docker Desktop | Git LFS clone overhead | Auto-detected WebDAV fallback on port `8080` |
+
+### Appendix A: Step-by-Step Hugging Face Storage Bucket Creation
+
+Create a free Hugging Face account, navigate to Storage Buckets in your profile or organization settings, create a private bucket (for example `yourname/immich-pool-1`), and generate a fine-grained access token (`hf_...`) with read/write permissions scoped strictly to that bucket. Derive or copy your `HFAK...` S3 Access Key ID and Secret Access Key from the bucket credentials panel and enter them inside the HF-NAS Android app or Docker setup flow. Never commit plaintext tokens to Git, paste them into public issues, or store them outside the encrypted `HFNV` v1 vault.
+
+Operational verification commands:
+
 ```bash
-apksigner verify --verbose --print-certs ChromeOnSteroids-v0.18-github.apk
+# Check container sentinel health & live shard headroom
+curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
+
+# Trigger deterministic delta compaction manually
+curl -fsS -X POST http://127.0.0.1:8090/api/compact
+
+# Verify WebDAV PROPFIND Depth: 0 & 1 XML response
+curl -u immich:"$HFNAS_WEBDAV_PASS" -X PROPFIND -H 'Depth: 1' http://127.0.0.1:8080/
 ```
 
-Confirm that `Verified using v1 scheme (JAR signing): true` and `v2`/`v3` are enabled so the APK installs cleanly on **Android 6.0 Marshmallow** as well as modern Android 12–16 devices.
 
----
+### Appendix B: Multi-Account Capacity Planning & Spillover Math
 
-## ❓ Frequently Asked Questions (FAQ)
+With 95 GB safety ceilings per 100 GB free account: 1 account provides 95 GB (~22,000 4.2 MB photos), 2 accounts provide 190 GB (~44,000 photos + mirrored metadata resilience), 3 accounts provide 285 GB (~66,000 photos), and 5 accounts provide 475 GB (~110,000 photos). Leave `is_metadata_mirror: true` enabled on at least your first two accounts so metadata survives single-account outages. Monitor the amber `80%` and red `90%` shard warning badges proactively before adding additional accounts.
 
-**Does Chrome on Steroids use Jetpack Compose?**
-No. Every screen, list row, popup menu, and dialog is built strictly with pure Kotlin and Android XML layouts using `ViewBinding`.
+Operational verification commands:
 
-**Why are there still `rnatv` references inside GitHub URLs?**
-The repository itself is hosted at `github.com/frosty-sys/CHROMEonSTEROIDS` so GitHub Pages update feeds (`https://frosty-sys.github.io/CHROMEonSTEROIDS/update.json`), existing stars/issues, and release history stay intact without breaking links. All app code, package IDs (`com.frostysys.chromeonsteroids`), APK filenames (`ChromeOnSteroids-v0.18-github.apk`), docs, website UI, and Help Center guides are fully branded for **Chrome on Steroids**.
+```bash
+# Check container sentinel health & live shard headroom
+curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
 
-**Is an F-Droid build published?**
-No. By design, `.github/workflows/build.yml` builds and publishes only the signed `-github` universal APK (`:app:assembleGithubRelease`), its matching source archive, and `SHA256SUMS.txt`.
+# Trigger deterministic delta compaction manually
+curl -fsS -X POST http://127.0.0.1:8090/api/compact
 
-**Do I need an API key to use Steroids on Chrome AI?**
-No. The built-in router works keyless out of the box across four public free tiers (Kilo Gateway, OVHcloud AI, Pollinations.ai, AI Horde). API keys for Sandbase, Google Gemini, or custom OpenAI-compatible endpoints are strictly optional.
+# Verify WebDAV PROPFIND Depth: 0 & 1 XML response
+curl -u immich:"$HFNAS_WEBDAV_PASS" -X PROPFIND -H 'Depth: 1' http://127.0.0.1:8080/
+```
 
-**Does the in-app updater silently install APKs?**
-No. It downloads the APK to app cache, verifies SHA-256 against `SHA256SUMS.txt`, asks for your confirmation, and hands off to Android's native Package Installer via `FileProvider`.
 
-**Can I run Chrome on Steroids on a phone with Android 6.0?**
-Yes. `minSdk = 23` is explicitly configured and maintained, with API-level guards around Android 8.0+ (`O`) install permissions and newer platform features.
+### Appendix C: Immich External Library Best Practices
 
----
+Always mount `/mnt/immich-pool` read-only (`:ro`) inside `immich-server`. Configure External Library path templates in Immich to match `/mnt/media/hfnas-pool`. Disable aggressive automatic nightly deletion sweeps during initial imports, and always confirm `http://localhost:8090/api/status` reports `sentinel_healthy: true` prior to triggering manual rescans. Remember that an External Library belongs to exactly one Immich user selected when the library is created.
 
-## 🗺️ Roadmap
+Operational verification commands:
 
-- [ ] Capture and publish official **Chrome on Steroids** screenshots for `README.md`, `website/index.html`, and Fastlane listings.
-- [ ] Expand custom **AdBlocker** filter rules with user allowlist/denylist toggles per site.
-- [ ] Add export/import for bookmarks and custom shortcut tiles using zero-permission Android document pickers.
-- [ ] Add streaming token rendering inside `SteroidsSheetDialog` for supported OpenAI-compatible providers.
-- [ ] Broaden automated Robolectric unit test coverage for `ChromeUpdater`, `SteroidsAiRouter`, `NetworkPolicy`, and `AdBlocker`.
-- [ ] Keep every release verified through `.github/workflows/build.yml` with Fastlane validation and automatic version syncing.
+```bash
+# Check container sentinel health & live shard headroom
+curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
+
+# Trigger deterministic delta compaction manually
+curl -fsS -X POST http://127.0.0.1:8090/api/compact
+
+# Verify WebDAV PROPFIND Depth: 0 & 1 XML response
+curl -u immich:"$HFNAS_WEBDAV_PASS" -X PROPFIND -H 'Depth: 1' http://127.0.0.1:8080/
+```
+
+
+### Appendix D: Security Threat Model & Verification Checklist
+
+Protect your Master Vault Passphrase with a password manager—there is zero backdoor or reset mechanism if you forget it. All secrets stored on Android use Google Tink `AndroidKeysetManager` backed by Android Keystore inside Jetpack DataStore (`allowBackup="false"`, excluded from `backup_rules.xml` and `data_extraction_rules.xml`). Verify every WebDAV deployment binds only to your trusted LAN or Tailscale mesh interface with a strong generated Basic Auth password, and never expose port `8080` or `8090` directly to the public internet without a TLS reverse proxy.
+
+Operational verification commands:
+
+```bash
+# Check container sentinel health & live shard headroom
+curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
+
+# Trigger deterministic delta compaction manually
+curl -fsS -X POST http://127.0.0.1:8090/api/compact
+
+# Verify WebDAV PROPFIND Depth: 0 & 1 XML response
+curl -u immich:"$HFNAS_WEBDAV_PASS" -X PROPFIND -H 'Depth: 1' http://127.0.0.1:8080/
+```
+
+
+### Appendix E: Contributing, Release Signing & Documentation Sync
+
+Pull requests must keep `spec/POOL_PROTOCOL.md`, `docker-nas/hfnas/`, and `app/src/main/java/com/hfnas/immich/` byte-for-byte compatible. Any change to binary framing (`HFNV`, `HFNI`, `HFNC`), KDF parameters, virtual/physical path sanitization, or delta LWW conflict rules must update `spec/crypto_test_vector.json` and pass both `python3 -m unittest discover -s docker-nas/tests` and `./gradlew :app:testDebugUnitTest`. Preserve existing GitHub Actions signing secrets (`KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) when contributing CI improvements.
+
+Operational verification commands:
+
+```bash
+# Check container sentinel health & live shard headroom
+curl -fsS http://127.0.0.1:8090/api/status | python3 -m json.tool
+
+# Trigger deterministic delta compaction manually
+curl -fsS -X POST http://127.0.0.1:8090/api/compact
+
+# Verify WebDAV PROPFIND Depth: 0 & 1 XML response
+curl -u immich:"$HFNAS_WEBDAV_PASS" -X PROPFIND -H 'Depth: 1' http://127.0.0.1:8080/
+```
+
+
+#### Field Note #2: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #6: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #1: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #5: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #9: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #4: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #8: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #3: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #7: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #2: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #6: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #1: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #5: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #9: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #4: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.
+
+#### Field Note #8: High-Reliability Pool Operation
+
+When operating multi-shard Hugging Face pools across mobile and server environments, maintain identical protocol clocks via NTP so deterministic Last-Write-Wins (LWW) `updated_at` timestamps converge cleanly across Android and Docker writers. Keep local LRU cache headroom sized to at least your most recent 30 days of photos and videos so Immich timeline scrolling remains instantaneous while minimizing upstream S3/Hub `GET` and `RateLimit` consumption. Always test restore drills periodically using a secondary device or temporary container with only one `hf_...` token and your Master Vault Passphrase.

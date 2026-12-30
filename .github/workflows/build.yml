@@ -1,4 +1,4 @@
-name: Create and build signed APK and source code
+name: Build and Release Signed HF-NAS APK
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       target_tag:
-        description: "Optional release tag to check/fill missing assets (blank = newest release)"
+        description: "Optional release tag to attach missing assets"
         required: false
         default: ""
         type: string
@@ -27,13 +27,9 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
-
-      - name: Remove Legacy com/example Folders if Present
-        run: |
-          rm -rf app/src/main/java/com/example app/src/test/java/com/example app/src/androidTest/java/com/example
 
       - name: Extract Version Name & Code from Gradle
         id: version
@@ -43,123 +39,58 @@ jobs:
           if [ -z "$VERSION_NAME" ]; then
             VERSION_NAME="${GITHUB_REF_NAME#v}"
           fi
-          if [ -z "$VERSION_NAME" ]; then
-            echo "ERROR: Could not determine versionName from app/build.gradle.kts"
-            exit 1
-          fi
-          if [ -z "$VERSION_CODE" ]; then
-            VERSION_CODE="1"
-          fi
-          echo "Detected Chrome on Steroids Gradle version: v${VERSION_NAME} (versionCode=${VERSION_CODE})"
+          echo "Detected HF-NAS version: v${VERSION_NAME} (versionCode=${VERSION_CODE:-1})"
           echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
-          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
-
-      - name: Validate Fastlane Metadata & Exact Release Notes
-        id: fastlane
-        env:
-          VERSION_NAME: ${{ steps.version.outputs.version_name }}
-          VERSION_CODE: ${{ steps.version.outputs.version_code }}
-          EVENT_NAME: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
-          RELEASE_EVENT_TAG: ${{ github.event.release.tag_name }}
-          INPUT_TAG: ${{ inputs.target_tag }}
-        run: |
-          FASTLANE_DIR="fastlane/metadata/android/en-US"
-          CHANGELOG_FILE="${FASTLANE_DIR}/changelogs/${VERSION_CODE}.txt"
-
-          # Resolve exact version tag for release notes lookup (never fall back to older releases or CHANGELOG.md)
-          TARGET_VER="$VERSION_NAME"
-          if [ -n "$INPUT_TAG" ]; then
-            TARGET_VER="${INPUT_TAG#v}"
-          elif [ "$EVENT_NAME" = "release" ] && [ -n "$RELEASE_EVENT_TAG" ]; then
-            TARGET_VER="${RELEASE_EVENT_TAG#v}"
-          elif [[ "${GITHUB_REF:-}" == refs/tags/v* ]]; then
-            TARGET_VER="${REF_NAME#v}"
-          fi
-
-          NOTES_FILE="app/releases/RELEASE_NOTES_v${TARGET_VER}.md"
-
-          echo "Checking Fastlane metadata under ${FASTLANE_DIR}..."
-          for req in title.txt short_description.txt full_description.txt; do
-            if [ -s "${FASTLANE_DIR}/${req}" ]; then
-              echo "OK: ${FASTLANE_DIR}/${req} ($(wc -c < "${FASTLANE_DIR}/${req}") bytes)"
-            else
-              echo "WARN: Missing or empty ${FASTLANE_DIR}/${req}"
-            fi
-          done
-
-          if [ -s "$CHANGELOG_FILE" ]; then
-            echo "OK: Fastlane changelog found: ${CHANGELOG_FILE}"
-            cat "$CHANGELOG_FILE"
-          else
-            echo "WARN: No Fastlane changelog found at ${CHANGELOG_FILE}"
-          fi
-
-          if [ -s "$NOTES_FILE" ]; then
-            echo "notes_file=${NOTES_FILE}" >> "$GITHUB_OUTPUT"
-            echo "OK: Exact release notes found: ${NOTES_FILE}"
-          else
-            echo "notes_file=" >> "$GITHUB_OUTPUT"
-            echo "INFO: No exact release notes file at ${NOTES_FILE}. Existing GitHub release notes will be preserved (never replaced with older notes or CHANGELOG.md)."
-          fi
+          echo "version_code=${VERSION_CODE:-1}" >> "$GITHUB_OUTPUT"
 
       - name: Package Source Code Archive
         run: |
           mkdir -p release-apks
           VERSION_NAME="${{ steps.version.outputs.version_name }}"
-          ARCHIVE_PATH="release-apks/ChromeOnSteroids-v${VERSION_NAME}.source-code.zip"
           git archive --format=zip \
-            --prefix="ChromeOnSteroids-v${VERSION_NAME}/" \
-            -o "$ARCHIVE_PATH" \
+            --prefix="hf-nas-immich-v${VERSION_NAME}/" \
+            -o "release-apks/hf-nas-immich-v${VERSION_NAME}.source-code.zip" \
             HEAD
-          ls -lh "$ARCHIVE_PATH"
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Ensure Android SDK Platform & Build Tools
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null || true
 
-      - name: Apply Universal Release APK Optimizations to Gradle
+      - name: Enable R8 Shrinking for Release Build
         run: |
           python3 - <<'PY'
           from pathlib import Path
-
           path = Path("app/build.gradle.kts")
           text = path.read_text(encoding="utf-8")
-
-          # Enable R8 shrinking and resource shrinking for smaller universal release APK
           text = text.replace(
               "isMinifyEnabled = false",
               "isMinifyEnabled = true\n      isShrinkResources = true",
               1,
           )
-
-          # Let CI sign explicitly with zipalign + apksigner so any KEY_ALIAS / secret name works
           text = text.replace(
               'signingConfig = signingConfigs.getByName("release")',
               '// Signed in CI via zipalign + apksigner',
               1,
           )
-
           path.write_text(text, encoding="utf-8")
           PY
 
-      - name: Build Unsigned GeckoView (Universal + ABI Splits) & WebView-only APKs
+      - name: Build Unsigned Release APK
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleGithubGeckoRelease -PenableGeckoAbiSplits=true --build-cache --stacktrace
-          ./gradlew :app:assembleGithubWebviewRelease --build-cache --stacktrace
+          ./gradlew :app:assembleRelease --build-cache --stacktrace
 
-      - name: Decode Keystore, Zipalign, Sign, Hash, and Verify All APKs
+      - name: Decode Keystore, Zipalign, Sign, Hash & Verify APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || secrets.STORE_PASSWORD }}
@@ -168,7 +99,7 @@ jobs:
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "ERROR: Missing signing secrets. Configure KEYSTORE_BASE64, STORE_PASSWORD (or KEYSTORE_PASSWORD), KEY_ALIAS (optional, defaults to 'upload'), and KEY_PASSWORD."
+            echo "ERROR: Missing signing secrets (KEYSTORE_BASE64, STORE_PASSWORD/KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)."
             exit 1
           fi
 
@@ -179,97 +110,53 @@ jobs:
           ZIPALIGN="${BUILD_TOOLS_DIR}/zipalign"
           APKSIGNER="${BUILD_TOOLS_DIR}/apksigner"
 
-          sign_apk_file() {
-            local RAW_APK="$1"
-            local OUT_NAME="$2"
-            if [ -z "$RAW_APK" ] || [ ! -s "$RAW_APK" ]; then
-              echo "ERROR: Could not find built APK for ${OUT_NAME}"
-              find app/build/outputs/apk -maxdepth 4 2>/dev/null || true
-              exit 1
-            fi
-            echo "Signing APK (${OUT_NAME}): ${RAW_APK}"
-            local ALIGNED_APK="release-apks/aligned-${OUT_NAME}"
-            local SIGNED_APK="release-apks/${OUT_NAME}"
-            "$ZIPALIGN" -f -p 4 "$RAW_APK" "$ALIGNED_APK"
-            "$APKSIGNER" sign \
-              --ks release-keystore.jks \
-              --ks-pass "pass:${KEYSTORE_PASSWORD}" \
-              --ks-key-alias "$KEY_ALIAS" \
-              --key-pass "pass:${KEY_PASSWORD}" \
-              --v1-signing-enabled true \
-              --v2-signing-enabled true \
-              --v3-signing-enabled true \
-              --out "$SIGNED_APK" \
-              "$ALIGNED_APK"
-            "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK"
-            rm -f "$ALIGNED_APK"
-          }
+          RAW_APK=$(find app/build/outputs/apk/release -maxdepth 2 -name "*.apk" | head -n 1)
+          OUT_NAME="hf-nas-immich-v${VERSION_NAME}.apk"
+          ALIGNED_APK="release-apks/aligned-${OUT_NAME}"
+          SIGNED_APK="release-apks/${OUT_NAME}"
 
-          GECKO_DIR="app/build/outputs/apk/githubGecko/release"
-          WEBVIEW_DIR="app/build/outputs/apk/githubWebview/release"
-
-          GECKO_UNIV_NAME="ChromeOnSteroids-v${VERSION_NAME}-github.apk"
-          GECKO_ARM64_NAME="ChromeOnSteroids-v${VERSION_NAME}-github-arm64-v8a.apk"
-          GECKO_ARM32_NAME="ChromeOnSteroids-v${VERSION_NAME}-github-armeabi-v7a.apk"
-          GECKO_X64_NAME="ChromeOnSteroids-v${VERSION_NAME}-github-x86_64.apk"
-          WEBVIEW_APK_NAME="ChromeOnSteroids-v${VERSION_NAME}-github-webview.apk"
-
-          GECKO_UNIV_RAW=$(find "$GECKO_DIR" -maxdepth 2 -name "*universal*.apk" | head -n 1 || true)
-          GECKO_ARM64_RAW=$(find "$GECKO_DIR" -maxdepth 2 -name "*arm64-v8a*.apk" | head -n 1 || true)
-          GECKO_ARM32_RAW=$(find "$GECKO_DIR" -maxdepth 2 -name "*armeabi-v7a*.apk" | head -n 1 || true)
-          GECKO_X64_RAW=$(find "$GECKO_DIR" -maxdepth 2 -name "*x86_64*.apk" | head -n 1 || true)
-          WEBVIEW_RAW=$(find "$WEBVIEW_DIR" -maxdepth 2 -name "*.apk" | head -n 1 || true)
-
-          sign_apk_file "$GECKO_UNIV_RAW" "$GECKO_UNIV_NAME"
-          sign_apk_file "$GECKO_ARM64_RAW" "$GECKO_ARM64_NAME"
-          sign_apk_file "$GECKO_ARM32_RAW" "$GECKO_ARM32_NAME"
-          sign_apk_file "$GECKO_X64_RAW" "$GECKO_X64_NAME"
-          sign_apk_file "$WEBVIEW_RAW" "$WEBVIEW_APK_NAME"
-
-          rm -f release-keystore.jks
+          "$ZIPALIGN" -f -p 4 "$RAW_APK" "$ALIGNED_APK"
+          "$APKSIGNER" sign \
+            --ks release-keystore.jks \
+            --ks-pass "pass:${KEYSTORE_PASSWORD}" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "pass:${KEY_PASSWORD}" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+          "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK"
+          cp "$SIGNED_APK" "release-apks/hf-nas-immich.apk"
+          rm -f "$ALIGNED_APK" release-keystore.jks
 
           (
             cd release-apks
-            sha256sum \
-              "$GECKO_UNIV_NAME" \
-              "$GECKO_ARM64_NAME" \
-              "$GECKO_ARM32_NAME" \
-              "$GECKO_X64_NAME" \
-              "$WEBVIEW_APK_NAME" \
-              "ChromeOnSteroids-v${VERSION_NAME}.source-code.zip" \
-              > SHA256SUMS.txt
+            sha256sum "$OUT_NAME" "hf-nas-immich.apk" "hf-nas-immich-v${VERSION_NAME}.source-code.zip" > SHA256SUMS.txt
           )
           cat release-apks/SHA256SUMS.txt
-          ls -lh release-apks/
 
-      - name: Upload Signed GitHub APKs, Source Archive & Checksums
-        uses: actions/upload-artifact@v7
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github
+          name: hf-nas-immich-v${{ steps.version.outputs.version_name }}
           path: |
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github.apk
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github-arm64-v8a.apk
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github-armeabi-v7a.apk
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github-x86_64.apk
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-github-webview.apk
-            release-apks/ChromeOnSteroids-v${{ steps.version.outputs.version_name }}.source-code.zip
+            release-apks/hf-nas-immich-v${{ steps.version.outputs.version_name }}.apk
+            release-apks/hf-nas-immich.apk
+            release-apks/hf-nas-immich-v${{ steps.version.outputs.version_name }}.source-code.zip
             release-apks/SHA256SUMS.txt
           if-no-files-found: error
 
-      - name: Sync Missing Assets to Release (Preserve Notes & Avoid Duplicate Changelogs)
+      - name: Sync Assets to Matching GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
-          NOTES_FILE: ${{ steps.fastlane.outputs.notes_file }}
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
           RELEASE_EVENT_TAG: ${{ github.event.release.tag_name }}
           INPUT_TAG: ${{ inputs.target_tag }}
         run: |
           set -euo pipefail
-
-          # 1. Determine the target release tag for this run
           TAG_NAME=""
           IS_TAG_PUSH="false"
           if [ -n "$INPUT_TAG" ]; then
@@ -280,331 +167,27 @@ jobs:
             TAG_NAME="$REF_NAME"
             IS_TAG_PUSH="true"
           else
-            # On push to main or manual dispatch, always inspect the newest published release
-            # (falling back to the newest release including drafts if none are published yet).
             TAG_NAME=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
-            if [ -z "$TAG_NAME" ]; then
-              TAG_NAME=$(gh release list --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
-            fi
           fi
-
           if [ -z "$TAG_NAME" ]; then
-            echo "INFO: No GitHub release found to check or attach assets."
             exit 0
           fi
-
-          RELEASE_VER="${TAG_NAME#v}"
-          echo "Target release: ${TAG_NAME} (release version=${RELEASE_VER}, Gradle version=${VERSION_NAME})"
-
-          # Refuse to upload mismatched APKs onto a different release version
-          if [ "$RELEASE_VER" != "$VERSION_NAME" ]; then
-            echo "SKIP: Release ${TAG_NAME} (v${RELEASE_VER}) does not match built Gradle version v${VERSION_NAME}."
-            echo "      Refusing to overwrite notes or attach mismatched APK/zip files."
+          if [ "${TAG_NAME#v}" != "$VERSION_NAME" ]; then
+            echo "SKIP: Release ${TAG_NAME} does not match Gradle v${VERSION_NAME}."
             exit 0
           fi
-
-          # 2. Snapshot current release state (exists, draft flag, existing body) before touching anything
-          SNAPSHOT_PATH="/tmp/release-snapshot.json"
-          python3 .github/scripts/append_release_changelog.py \
-            --repo "$GITHUB_REPOSITORY" \
-            --tag "$TAG_NAME" \
-            --snapshot "$SNAPSHOT_PATH"
-
-          RELEASE_EXISTS=$(python3 -c 'import json; print("true" if json.load(open("/tmp/release-snapshot.json")).get("exists") else "false")')
-
-          GECKO_APK="release-apks/ChromeOnSteroids-v${VERSION_NAME}-github.apk"
-          GECKO_ARM64_APK="release-apks/ChromeOnSteroids-v${VERSION_NAME}-github-arm64-v8a.apk"
-          GECKO_ARM32_APK="release-apks/ChromeOnSteroids-v${VERSION_NAME}-github-armeabi-v7a.apk"
-          GECKO_X64_APK="release-apks/ChromeOnSteroids-v${VERSION_NAME}-github-x86_64.apk"
-          WEBVIEW_APK="release-apks/ChromeOnSteroids-v${VERSION_NAME}-github-webview.apk"
-          SOURCE_ZIP="release-apks/ChromeOnSteroids-v${VERSION_NAME}.source-code.zip"
-          LOCAL_SUMS="release-apks/SHA256SUMS.txt"
-
-          # 3. Create the release ONLY on tag push when it does not exist yet
-          if [ "$RELEASE_EXISTS" != "true" ]; then
-            if [ "$IS_TAG_PUSH" != "true" ]; then
-              echo "INFO: Release ${TAG_NAME} does not exist yet (event=${EVENT_NAME}); not auto-creating."
-              exit 0
+          FILES=(
+            "release-apks/hf-nas-immich-v${VERSION_NAME}.apk"
+            "release-apks/hf-nas-immich.apk"
+            "release-apks/hf-nas-immich-v${VERSION_NAME}.source-code.zip"
+            "release-apks/SHA256SUMS.txt"
+          )
+          if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            if [ "$IS_TAG_PUSH" = "true" ]; then
+              gh release create "$TAG_NAME" "${FILES[@]}" --title "HF-NAS for Immich ${TAG_NAME}" --generate-notes
             fi
-            echo "Creating new GitHub release ${TAG_NAME}..."
-            CREATE_ARGS=(
-              "$TAG_NAME"
-              "$GECKO_APK"
-              "$GECKO_ARM64_APK"
-              "$GECKO_ARM32_APK"
-              "$GECKO_X64_APK"
-              "$WEBVIEW_APK"
-              "$SOURCE_ZIP"
-              "$LOCAL_SUMS"
-              --title "Chrome on Steroids ${TAG_NAME}"
-            )
-            if [ -n "$NOTES_FILE" ] && [ -s "$NOTES_FILE" ]; then
-              echo "Using exact release notes file: ${NOTES_FILE}"
-              CREATE_ARGS+=(--notes-file "$NOTES_FILE")
-            else
-              echo "No exact release notes file found for ${TAG_NAME}; starting with empty notes body."
-              CREATE_ARGS+=(--notes "")
-            fi
-            gh release create "${CREATE_ARGS[@]}"
           else
-            # 4. Release already exists: NEVER overwrite its body or draft status.
-            # Check every expected asset and upload any missing APK, zip, or SHA256SUMS.txt.
-            echo "Checking existing release ${TAG_NAME} for missing assets..."
-            EXISTING_ASSETS=$(gh release view "$TAG_NAME" --json assets --jq '.assets[].name' 2>/dev/null || true)
-            UPLOADED_NEW_ARTIFACT="false"
-
-            for FILE in "$GECKO_APK" "$GECKO_ARM64_APK" "$GECKO_ARM32_APK" "$GECKO_X64_APK" "$WEBVIEW_APK" "$SOURCE_ZIP"; do
-              BASENAME=$(basename "$FILE")
-              if [ ! -s "$FILE" ]; then
-                echo "WARN: Local artifact missing: ${FILE}"
-                continue
-              fi
-              if ! echo "$EXISTING_ASSETS" | grep -qxF "$BASENAME"; then
-                echo "Uploading missing asset: ${BASENAME} -> ${TAG_NAME}"
-                gh release upload "$TAG_NAME" "$FILE"
-                UPLOADED_NEW_ARTIFACT="true"
-              else
-                echo "OK: ${BASENAME} already attached to ${TAG_NAME}."
-              fi
+            for f in "${FILES[@]}"; do
+              gh release upload "$TAG_NAME" "$f" --clobber
             done
-
-            # Handle SHA256SUMS.txt: upload if missing, or merge missing entries if new assets were added
-            if ! echo "$EXISTING_ASSETS" | grep -qxF "SHA256SUMS.txt"; then
-              echo "Uploading missing SHA256SUMS.txt -> ${TAG_NAME}"
-              gh release upload "$TAG_NAME" "$LOCAL_SUMS"
-            else
-              TMP_SUMS_DIR=$(mktemp -d)
-              if gh release download "$TAG_NAME" --pattern "SHA256SUMS.txt" --dir "$TMP_SUMS_DIR" 2>/dev/null && [ -s "${TMP_SUMS_DIR}/SHA256SUMS.txt" ]; then
-                mv "${TMP_SUMS_DIR}/SHA256SUMS.txt" "${TMP_SUMS_DIR}/existing-SHA256SUMS.txt"
-                MERGED_SUMS="${TMP_SUMS_DIR}/SHA256SUMS.txt"
-                NEEDS_SUMS_UPDATE=$(python3 - "${TMP_SUMS_DIR}/existing-SHA256SUMS.txt" "$LOCAL_SUMS" "$MERGED_SUMS" <<'PY'
-          import sys
-          from pathlib import Path
-
-          existing_path, local_path, out_path = map(Path, sys.argv[1:4])
-          existing_lines = [l.strip() for l in existing_path.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
-          local_lines = [l.strip() for l in local_path.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
-
-          def filename_of(line: str) -> str:
-              parts = line.split()
-              return parts[-1].lstrip("*").rsplit("/", 1)[-1].lower() if len(parts) >= 2 else ""
-
-          seen = {filename_of(l) for l in existing_lines if filename_of(l)}
-          merged = list(existing_lines)
-          added = False
-          for line in local_lines:
-              fn = filename_of(line)
-              if fn and fn not in seen:
-                  merged.append(line)
-                  seen.add(fn)
-                  added = True
-
-          out_path.write_text("\n".join(merged) + "\n", encoding="utf-8")
-          print("true" if added else "false")
-          PY
-                )
-                if [ "$NEEDS_SUMS_UPDATE" = "true" ] || [ "$UPLOADED_NEW_ARTIFACT" = "true" ]; then
-                  if [ "$NEEDS_SUMS_UPDATE" = "true" ]; then
-                    echo "Updating SHA256SUMS.txt on ${TAG_NAME} with checksum entries for newly attached files (preserving existing hashes)..."
-                    gh release upload "$TAG_NAME" "$MERGED_SUMS" --clobber
-                    rm -rf "$TMP_SUMS_DIR"
-                  else
-                    echo "OK: SHA256SUMS.txt already covers all attached assets on ${TAG_NAME}."
-                    rm -rf "$TMP_SUMS_DIR"
-                  fi
-                else
-                  echo "OK: SHA256SUMS.txt already attached and complete on ${TAG_NAME}."
-                  rm -rf "$TMP_SUMS_DIR"
-                fi
-              else
-                rm -rf "$TMP_SUMS_DIR"
-                echo "OK: SHA256SUMS.txt already attached to ${TAG_NAME}."
-              fi
-            fi
           fi
-
-          # 5. Verify existing release notes/draft status were preserved, and append a generated changelog
-          # ONLY if the release does not already contain a changelog block or Full Changelog link.
-          python3 .github/scripts/append_release_changelog.py \
-            --repo "$GITHUB_REPOSITORY" \
-            --tag "$TAG_NAME" \
-            --verify-snapshot "$SNAPSHOT_PATH"
-
-  build-windows:
-    name: Build Windows Desktop (JCEF+WebView2 & WebView2-only)
-    runs-on: windows-latest
-    needs: build
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: "9.3.1"
-
-      - name: Ensure WiX Toolset for Windows EXE Packaging
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
-            $wixBin = Get-ChildItem -Path "C:\Program Files (x86)" -Filter "candle.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($wixBin) {
-              $wixBin.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-              Write-Host "Added existing WiX to PATH: $($wixBin.Directory.FullName)"
-            } else {
-              Write-Host "Installing WiX Toolset via Chocolatey..."
-              choco install wixtoolset --no-progress -y
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-              $wixBin2 = Get-ChildItem -Path "C:\Program Files (x86)" -Filter "candle.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-              if ($wixBin2) {
-                $wixBin2.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-              }
-            }
-          } else {
-            Write-Host "WiX Toolset already available on PATH."
-          }
-
-      - name: Extract Version Name from Android Gradle
-        id: version
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $content = Get-Content -Path "app/build.gradle.kts" -Raw
-          if ($content -match 'versionName\s*=\s*"([^"]+)"') {
-            $ver = $matches[1]
-          } else {
-            throw "Could not extract versionName from app/build.gradle.kts"
-          }
-          Write-Host "Windows KMP build version: v$ver"
-          "version_name=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-
-      - name: Build Full Variant (JCEF + WebView2) EXE & Portable ZIP
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          Remove-Item -Recurse -Force "desktopApp/build/compose/binaries" -ErrorAction SilentlyContinue
-          gradle :desktopApp:packageExe :desktopApp:createDistributable -PenableDesktopKmp=true -PwindowsVariant=full --build-cache --no-configuration-cache --stacktrace
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          New-Item -ItemType Directory -Force -Path "release-windows" | Out-Null
-          $ver = "${{ steps.version.outputs.version_name }}"
-          $exe = Get-ChildItem -Path "desktopApp/build/compose/binaries/main/exe" -Filter "*.exe" -Recurse | Select-Object -First 1
-          if (-not $exe) { throw "Missing full variant .exe output" }
-          Copy-Item $exe.FullName "release-windows/ChromeOnSteroids-v$ver-windows-jcef-webview2-setup.exe" -Force
-          $distDir = Get-ChildItem -Path "desktopApp/build/compose/binaries/main/app" -Directory | Select-Object -First 1
-          if (-not $distDir) { throw "Missing full variant distributable folder" }
-          Compress-Archive -Path "$($distDir.FullName)\*" -DestinationPath "release-windows/ChromeOnSteroids-v$ver-windows-jcef-webview2-portable.zip" -Force
-
-      - name: Build WebView2-only Variant EXE & Portable ZIP
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          Remove-Item -Recurse -Force "desktopApp/build/compose/binaries" -ErrorAction SilentlyContinue
-          gradle :desktopApp:packageExe :desktopApp:createDistributable -PenableDesktopKmp=true -PwindowsVariant=webview --build-cache --no-configuration-cache --stacktrace
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $ver = "${{ steps.version.outputs.version_name }}"
-          $exe = Get-ChildItem -Path "desktopApp/build/compose/binaries/main/exe" -Filter "*.exe" -Recurse | Select-Object -First 1
-          if (-not $exe) { throw "Missing webview2-only variant .exe output" }
-          Copy-Item $exe.FullName "release-windows/ChromeOnSteroids-v$ver-windows-webview2-setup.exe" -Force
-          $distDir = Get-ChildItem -Path "desktopApp/build/compose/binaries/main/app" -Directory | Select-Object -First 1
-          if (-not $distDir) { throw "Missing webview2-only distributable folder" }
-          Compress-Archive -Path "$($distDir.FullName)\*" -DestinationPath "release-windows/ChromeOnSteroids-v$ver-windows-webview2-portable.zip" -Force
-
-      - name: Compute Windows SHA-256 Checksums
-        shell: pwsh
-        run: |
-          $lines = @()
-          Get-ChildItem -Path "release-windows" -File | Sort-Object Name | ForEach-Object {
-            $hash = (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash.ToLower()
-            $lines += "$hash  $($_.Name)"
-          }
-          $lines | Set-Content -Path "release-windows/SHA256SUMS-windows.txt" -Encoding utf8
-          Get-Content "release-windows/SHA256SUMS-windows.txt"
-
-      - name: Upload Windows Artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: ChromeOnSteroids-v${{ steps.version.outputs.version_name }}-windows
-          path: release-windows/*
-          if-no-files-found: error
-
-      - name: Sync Missing Windows Assets to Matching Release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION_NAME: ${{ steps.version.outputs.version_name }}
-          EVENT_NAME: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
-          RELEASE_EVENT_TAG: ${{ github.event.release.tag_name }}
-          INPUT_TAG: ${{ inputs.target_tag }}
-        run: |
-          $ErrorActionPreference = "Stop"
-          $tag = ""
-          if ($env:INPUT_TAG) { $tag = $env:INPUT_TAG }
-          elseif ($env:EVENT_NAME -eq "release" -and $env:RELEASE_EVENT_TAG) { $tag = $env:RELEASE_EVENT_TAG }
-          elseif ($env:GITHUB_REF -like "refs/tags/v*") { $tag = $env:REF_NAME }
-          else {
-            $tag = (gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName' 2>$null)
-          }
-          if (-not $tag) { Write-Host "No target release found."; exit 0 }
-          $relVer = $tag.TrimStart("v")
-          if ($relVer -ne $env:VERSION_NAME) {
-            Write-Host "SKIP: Release $tag does not match v$($env:VERSION_NAME)."
-            exit 0
-          }
-          $existing = @(gh release view $tag --json assets --jq '.assets[].name' 2>$null)
-          Get-ChildItem -Path "release-windows" -File | Where-Object { $_.Name -ne "SHA256SUMS-windows.txt" } | ForEach-Object {
-            if ($existing -notcontains $_.Name) {
-              Write-Host "Uploading missing Windows asset: $($_.Name) -> $tag"
-              gh release upload $tag $_.FullName
-            } else {
-              Write-Host "OK: $($_.Name) already attached."
-            }
-          }
-          # Merge Windows SHA-256 entries into release SHA256SUMS.txt without losing Android hashes
-          $tmpDir = New-Item -ItemType Directory -Force -Path ([System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), [System.Guid]::NewGuid().ToString()))
-          gh release download $tag --pattern "SHA256SUMS.txt" --dir $tmpDir.FullName 2>$null
-          $merged = @()
-          $seen = New-Object System.Collections.Generic.HashSet[string]
-          $existingSums = Join-Path $tmpDir.FullName "SHA256SUMS.txt"
-          if (Test-Path $existingSums) {
-            foreach ($line in Get-Content $existingSums) {
-              $t = $line.Trim()
-              if ($t) {
-                $parts = $t -split '\s+'
-                if ($parts.Length -ge 2) { [void]$seen.Add($parts[-1].TrimStart('*').ToLower()) }
-                $merged += $t
-              }
-            }
-          }
-          $changed = $false
-          foreach ($line in Get-Content "release-windows/SHA256SUMS-windows.txt") {
-            $t = $line.Trim()
-            if ($t) {
-              $parts = $t -split '\s+'
-              $fn = if ($parts.Length -ge 2) { $parts[-1].TrimStart('*').ToLower() } else { "" }
-              if ($fn -and -not $seen.Contains($fn)) {
-                $merged += $t
-                [void]$seen.Add($fn)
-                $changed = $true
-              }
-            }
-          }
-          if ($changed -or -not (Test-Path $existingSums)) {
-            $outFile = Join-Path $tmpDir.FullName "SHA256SUMS.txt"
-            $merged | Set-Content -Path $outFile -Encoding utf8
-            gh release upload $tag $outFile --clobber
-          }
-          Remove-Item -Path $tmpDir.FullName -Recurse -Force -ErrorAction SilentlyContinue
-

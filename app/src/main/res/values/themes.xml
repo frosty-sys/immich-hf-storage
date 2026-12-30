@@ -1,75 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.ChromeOnSteroids" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/chrome_accent</item>
-        <item name="colorOnPrimary">@color/chrome_on_accent</item>
-        <item name="colorPrimaryContainer">@color/chrome_accent_container</item>
-        <item name="colorOnPrimaryContainer">@color/chrome_on_accent_container</item>
-        <item name="colorSurface">@color/chrome_surface</item>
-        <item name="colorOnSurface">@color/chrome_text_primary</item>
-        <item name="colorOnSurfaceVariant">@color/chrome_text_secondary</item>
-        <item name="colorSurfaceContainer">@color/chrome_surface_card</item>
-        <item name="colorSurfaceContainerHigh">@color/chrome_surface_elevated</item>
-        <item name="android:windowBackground">@color/chrome_bg</item>
-        <item name="android:statusBarColor">@color/chrome_bg</item>
-        <item name="android:navigationBarColor">@color/chrome_toolbar_bg</item>
+    <style name="Theme.HfNas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorOnBackground">@color/md_on_background</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="android:windowBackground">@color/md_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-        <item name="android:colorEdgeEffect">@color/chrome_accent</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
     </style>
 
-    <style name="Theme.ChromeOnSteroids.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.ChromeOnSteroids.BottomSheet</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:windowSoftInputMode">adjustResize</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@color/steroids_sheet_bg</item>
-    </style>
-
-    <style name="Widget.ChromeOnSteroids.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/steroids_sheet_bg</item>
-        <item name="shapeAppearanceOverlay">@style/Shape.BottomSheetTopRounded</item>
-    </style>
-
-    <style name="Shape.BottomSheetTopRounded" parent="">
+    <style name="Shape.ExpressiveCard" parent="ShapeAppearance.Material3.LargeComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">28dp</item>
-        <item name="cornerSizeTopRight">28dp</item>
-        <item name="cornerSizeBottomLeft">0dp</item>
-        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSize">26dp</item>
     </style>
 
-    <style name="Widget.ChromeMenuRow" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:background">?attr/selectableItemBackground</item>
-        <item name="android:clickable">true</item>
-        <item name="android:focusable">true</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:orientation">horizontal</item>
-        <item name="android:paddingStart">18dp</item>
-        <item name="android:paddingEnd">18dp</item>
+    <style name="Shape.ExpressiveHero" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
-    <style name="Widget.ChromeMenuIcon" parent="">
-        <item name="android:layout_width">22dp</item>
-        <item name="android:layout_height">22dp</item>
-        <item name="android:contentDescription">@null</item>
-        <item name="tint">@color/chrome_icon_tint</item>
+    <style name="Widget.HfNas.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
     </style>
 
-    <style name="Widget.ChromeMenuText" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">18dp</item>
-        <item name="android:ellipsize">end</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/chrome_text_primary</item>
-        <item name="android:textSize">16sp</item>
-    </style>
-
-    <style name="ChromePopupMenuAnimation" parent="">
-        <item name="android:windowEnterAnimation">@anim/menu_popup_enter</item>
-        <item name="android:windowExitAnimation">@anim/menu_popup_exit</item>
+    <style name="Widget.HfNas.PillButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 </resources>

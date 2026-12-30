@@ -1,6 +1,6 @@
 {
-  "name": "Chrome on Steroids",
-  "description": "A fast, faithful Chrome-inspired Android browser built purely with Kotlin and XML views, featuring Tabs, Tab Groups, Bookmarks, History, Downloads, full Settings, and Steroids on Chrome AI powered by multi-provider free routing.",
+  "name": "HF-NAS",
+  "description": "Multi-account, multi-repo Virtual NAS & Storage Pooler backed by Hugging Face Storage Buckets and Dataset repos, wired into Immich External Libraries with a native Android 6.0+ Kotlin + XML + Material 3 Expressive client and embedded WebDAV NAS server.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
